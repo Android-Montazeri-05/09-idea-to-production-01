@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تایپ‌رعد | پروتوتایپ تعاملی و نقش‌محور MVP</title>
+  <link rel="stylesheet" href="../design/tokens.css" />
+  <style>
+    .studio-bar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--studio-surface); border-bottom: 1px solid var(--studio-border);
+      padding: var(--space-3) var(--space-5);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3);
+    }
+    .studio-brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: var(--text-base); }
+    .studio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .ctrl-group {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: #F1F5F9; padding: 3px; border-radius: var(--radius-full); border: 1px solid var(--studio-border);
+    }
+    .ctrl-btn {
+      border: none; background: transparent; padding: 5px 12px; border-radius: var(--radius-full);
+      font-size: var(--text-xs); font-weight: 700; color: var(--studio-muted); cursor: pointer;
+    }
+    .ctrl-btn.active { background: #FFFFFF; color: #2563EB; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .stage { padding: var(--space-5) var(--space-3); display: flex; justify-content: center; min-height: calc(100vh - 64px); }
+    .phone-chassis {
+      width: 392px; max-width: 100%; height: 800px;
+      background: #0F172A; border-radius: 46px; padding: 12px; box-shadow: var(--shadow-phone);
+    }
+    .phone-screen {
+      width: 100%; height: 100%; border-radius: 36px; overflow: hidden;
+      display: flex; flex-direction: column; background: var(--md-bg); color: var(--md-on-bg);
+      position: relative; transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .app-topbar {
+      padding: var(--space-4) var(--space-4) var(--space-3);
+      background: var(--md-surface); border-bottom: 1px solid var(--md-outline-variant);
+      display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
+    }
+    .app-logo { display: flex; align-items: center; gap: 8px; font-size: var(--text-lg); font-weight: 900; color: var(--md-primary); }
+    .app-body { flex: 1; overflow-y: auto; padding: var(--space-4); }
+    .bottom-nav {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      background: var(--md-surface); border-top: 1px solid var(--md-outline-variant);
+      padding: 6px var(--space-3); flex-shrink: 0;
+    }
+    .bnav-item {
+      border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 7px 4px; border-radius: var(--radius-md); color: var(--md-on-surface-muted);
+      font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .bnav-item.active { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .card {
+      background: var(--md-surface); border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-lg); padding: var(--space-4); margin-bottom: var(--space-3); box-shadow: var(--shadow-sm);
+    }
+    .hero-card {
+      background: linear-gradient(135deg, var(--md-primary) 0%, #1D4ED8 100%);
+      color: #FFFFFF; border: none; border-radius: var(--radius-lg);
+      padding: var(--space-4); margin-bottom: var(--space-3); box-shadow: var(--shadow-md);
+    }
+    .survival-card {
+      background: linear-gradient(135deg, var(--md-secondary) 0%, #5B21B6 100%);
+      color: #FFFFFF; border: none;
+    }
+    .muted { color: var(--md-on-surface-muted); font-size: var(--text-xs); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 10px; border-radius: var(--radius-full); font-size: 11px; font-weight: 700;
+    }
+    .badge-guest { background: var(--md-surface-container); color: var(--md-on-surface-muted); }
+    .badge-free { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .badge-pro { background: var(--md-warning-container); color: var(--md-on-warning-container); }
+    .badge-ok { background: var(--md-success-container); color: var(--md-on-success-container); }
+    .badge-err { background: var(--md-danger-container); color: var(--md-on-danger-container); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-md);
+      border: 1px solid transparent; font-size: var(--text-xs); font-weight: 700; cursor: pointer;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--md-primary); color: var(--md-on-primary); }
+    .btn-tonal { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .btn-secondary { background: var(--md-surface-container); color: var(--md-on-surface); border-color: var(--md-outline-variant); }
+    .btn-white { background: #FFFFFF; color: #1E3A8A; }
+    .btn-sm { min-height: 36px; padding: 0 var(--space-3); }
+    .word-box {
+      background: var(--md-surface); border: 1.5px solid var(--md-outline-variant);
+      border-radius: var(--radius-lg); padding: var(--space-4); font-size: var(--text-lg); font-weight: 700;
+      display: flex; flex-wrap: wrap; gap: 8px 10px; line-height: 1.9; margin-bottom: var(--space-3);
+      min-height: 150px; align-content: flex-start;
+    }
+    .w-ok { color: var(--md-success); }
+    .w-err { color: var(--md-danger); background: var(--md-danger-container); padding: 0 6px; border-radius: 6px; }
+    .w-cur { background: var(--md-primary-container); color: var(--md-on-primary-container); padding: 0 8px; border-radius: 6px; border-bottom: 2px solid var(--md-primary); }
+    .input, textarea {
+      width: 100%; padding: 10px 12px; border-radius: var(--radius-md);
+      border: 1.5px solid var(--md-outline-variant); background: var(--md-surface);
+      color: var(--md-on-surface); font-size: var(--text-base); font-weight: 600;
+    }
+    .input:focus, textarea:focus { outline: none; border-color: var(--md-primary); }
+    .shake { animation: shakeAnim 0.25s ease; border-color: var(--md-danger) !important; }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .delta-pill { font-size: 12px; font-weight: 800; margin-right: 6px; }
+    .empty-box {
+      border: 1.5px dashed var(--md-outline-variant); background: var(--md-surface-container-low);
+      border-radius: var(--radius-lg); padding: var(--space-8) var(--space-4); text-align: center; color: var(--md-on-surface-muted);
+    }
+    .sheet-backdrop {
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: flex-end; z-index: 30;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%; background: var(--md-surface); color: var(--md-on-surface);
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0; padding: var(--space-5);
+      max-height: 88%; overflow-y: auto; box-shadow: var(--shadow-md);
+    }
+    .err-msg { color: var(--md-danger); font-size: var(--text-xs); font-weight: 700; margin-top: 6px; display: none; }
+    .err-msg.show { display: block; }
+    .bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 90px; padding-top: 10px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .bar-fill { width: 100%; background: var(--md-primary); border-radius: 6px 6px 0 0; min-height: 12px; }
+    .toast {
+      position: absolute; bottom: 76px; left: 50%; transform: translateX(-50%);
+      background: var(--md-on-surface); color: var(--md-surface); padding: 8px 16px;
+      border-radius: var(--radius-full); font-size: var(--text-xs); font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 50; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="studio-bar">
+    <div class="studio-brand">
+      <span>تایپ‌رعد — پروتوتایپ تعاملی MVP</span>
+      <span class="badge badge-pro">متصل به tokens.css</span>
+    </div>
+    <div class="studio-controls">
+      <div class="ctrl-group" title="تغییر نقش کاربر">
+        <button id="r-guest" class="ctrl-btn active" onclick="setRole('guest')">مهمان</button>
+        <button id="r-free" class="ctrl-btn" onclick="setRole('free')">ثبت‌نام‌شده رایگان</button>
+        <button id="r-pro" class="ctrl-btn" onclick="setRole('pro')">کاربر پرو PRO</button>
+      </div>
+      <button class="ctrl-btn" style="background:#fff;border:1px solid var(--studio-border);" onclick="toggleTheme()" id="theme-btn">تم تاریک</button>
+      <button class="ctrl-btn" style="background:#fff;border:1px solid var(--studio-border);" onclick="setEmptyDemo()">تست حالت خالی</button>
+      <button class="ctrl-btn" style="background:#fff;border:1px solid var(--studio-border);" onclick="resetDemo()">بازنشانی دمو</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="phone-chassis">
+      <div id="phone-root" class="phone-screen">
+        <header class="app-topbar">
+          <div class="app-logo" id="topbar-left"></div>
+          <div id="topbar-right"></div>
+        </header>
+
+        <main class="app-body" id="app-body"></main>
+
+        <nav class="bottom-nav" id="bottom-nav">
+          <button class="bnav-item active" onclick="switchTab('home')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>خانه (تمرین)</span>
+          </button>
+          <button class="bnav-item" onclick="switchTab('stats')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>آمار</span>
+          </button>
+          <button class="bnav-item" onclick="switchTab('profile')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+            <span>پروفایل و پرو</span>
+          </button>
+        </nav>
+
+        <div id="toast" class="toast"></div>
+
+        <!-- Sheet: Custom Text (Pro) -->
+        <div id="custom-sheet" class="sheet-backdrop">
+          <div class="sheet">
+            <h3>تمرین با متن دلخواه</h3>
+            <p class="muted" style="margin:0 0 10px;">متن فارسی مورد نظرت (حداقل ۲۰ کاراکتر) را وارد کن:</p>
+            <textarea id="custom-text-input" rows="4" placeholder="مثلاً: سلام دوستان امروز برای تمرین تایپ سریع فارسی این متن را وارد کردم..."></textarea>
+            <div id="custom-err" class="err-msg">متن باید حداقل ۲۰ کاراکتر باشد.</div>
+            <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:var(--space-4);">
+              <button class="btn btn-secondary" onclick="closeSheet('custom-sheet')">انصراف</button>
+              <button class="btn btn-primary" onclick="startCustomMode()">شروع تمرین</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sheet: Upgrade to Pro -->
+        <div id="pro-sheet" class="sheet-backdrop">
+          <div class="sheet">
+            <div style="text-align:center; margin-bottom:8px;"><span class="badge badge-pro">تایپ‌رعد پرو (PRO)</span></div>
+            <h3 style="text-align:center; margin:0 0 6px;">دقت و سرعتت رو حرفه‌ای کن</h3>
+            <p class="muted" style="text-align:center; margin:0 0 var(--space-3);">
+              تمرین اختصاصی حروف پراشتباه، حالت بقا و تمرین متن دلخواه را بدون هیچ تبلیغی باز کن.
+            </p>
+            <div class="card" style="background:var(--md-surface-container-low); font-size:var(--text-xs);">
+              <div>✓ تمرین هوشمند برای رفع ۳ حرف پراشتباه شما</div>
+              <div>✓ حالت هیجانی بقا (Survival 15s)</div>
+              <div>✓ تمرین روی متن دلخواه + نمودار پیشرفت نامحدود</div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:var(--space-3);">
+              <button class="btn btn-tonal" onclick="activateProDemo()">ماهانه ۴۹,۰۰۰ ت</button>
+              <button class="btn btn-primary" onclick="activateProDemo()">دائمی ۱۹۹,۰۰۰ ت</button>
+            </div>
+            <button class="btn btn-secondary" style="width:100%;" onclick="closeSheet('pro-sheet')">فعلاً با رایگان ادامه می‌دم</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SAMPLE_WORDS = [
+      'سلام', 'امروز', 'هوا', 'خیلی', 'خوب', 'است', 'و', 'ما', 'برای', 'تمرین', 'تایپ', 'سریع',
+      'فارسی', 'روی', 'گوشی', 'آماده', 'هستیم', 'دقت', 'بالا', 'باعث', 'رشد', 'سرعت', 'می‌شود',
+      'تلاش', 'روزانه', 'فقط', 'سه', 'دقیقه', 'نتیجه', 'عالی', 'دارد', 'دانشگاه', 'دوستان', 'سفر'
+    ];
+    const WEAK_KEY_WORDS = ['قلم', 'تلاش', 'موفق', 'تمرین', 'تقویم', 'مرتب', 'تفاوت', 'قانون', 'مناسب', 'توضیح', 'قدرت', 'متن'];
+
+    const initialSessions = () => ([
+      { id: 1, mode: 'standard', netWpm: 38, acc: 94, correct: 38, wrong: 2 },
+      { id: 2, mode: 'daily', netWpm: 35, acc: 91, correct: 35, wrong: 3 },
+      { id: 3, mode: 'standard', netWpm: 32, acc: 89, correct: 32, wrong: 4 }
+    ]);
+
+    const state = {
+      role: 'guest',        // 'guest' | 'free' | 'pro'
+      screen: 'home',       // 'home' | 'stats' | 'profile' | 'arena' | 'result'
+      streak: 4,
+      sessions: initialSessions(),
+      weakKeys: [
+        { char: 'ق', errPct: 18 },
+        { char: 'ت', errPct: 14 },
+        { char: 'م', errPct: 11 }
+      ],
+      arena: null,
+      lastResult: null,
+      timerHandle: null
+    };
+
+    const toFa = (n) => Number(n).toLocaleString('fa-IR');
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function setRole(r) {
+      state.role = r;
+      document.getElementById('r-guest').classList.toggle('active', r === 'guest');
+      document.getElementById('r-free').classList.toggle('active', r === 'free');
+      document.getElementById('r-pro').classList.toggle('active', r === 'pro');
+      render();
+    }
+
+    function toggleTheme() {
+      const root = document.getElementById('phone-root');
+      const isDark = root.classList.toggle('theme-dark');
+      document.getElementById('theme-btn').textContent = isDark ? 'تم روشن' : 'تم تاریک';
+    }
+
+    function setEmptyDemo() {
+      stopTimer();
+      state.sessions = [];
+      state.streak = 0;
+      state.screen = 'home';
+      render();
+    }
+
+    function resetDemo() {
+      stopTimer();
+      state.sessions = initialSessions();
+      state.streak = 4;
+      state.screen = 'home';
+      render();
+    }
+
+    function switchTab(tab) {
+      stopTimer();
+      state.screen = tab;
+      render();
+    }
+
+    function openSheet(id) { document.getElementById(id).classList.add('open'); }
+    function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
+
+    function activateProDemo() {
+      closeSheet('pro-sheet');
+      setRole('pro');
+      showToast('نسخه پرو فعال شد!');
+    }
+
+    function stopTimer() {
+      if (state.timerHandle) { clearInterval(state.timerHandle); state.timerHandle = null; }
+    }
+
+    function startArena(mode, customWords = null) {
+      if ((mode === 'survival' || mode === 'weak_key' || mode === 'custom') && state.role !== 'pro') {
+        openSheet('pro-sheet');
+        return;
+      }
+      stopTimer();
+      let words = customWords;
+      if (!words) {
+        const pool = mode === 'weak_key' ? WEAK_KEY_WORDS : SAMPLE_WORDS;
+        words = Array.from({ length: 32 }, (_, i) => pool[(i * 7 + (mode === 'daily' ? 3 : 0)) % pool.length]);
+      }
+      state.arena = {
+        mode,
+        words,
+        statuses: words.map(() => 'pending'),
+        index: 0,
+        timeLeft: mode === 'survival' ? 15 : 60,
+        started: false,
+        elapsed: 0,
+        deltaText: '',
+        deltaColor: ''
+      };
+      state.screen = 'arena';
+      render();
+      setTimeout(() => {
+        const inp = document.getElementById('typing-input');
+        if (inp) inp.focus();
+      }, 60);
+    }
+
+    function openCustomSheet() {
+      if (state.role !== 'pro') { openSheet('pro-sheet'); return; }
+      document.getElementById('custom-err').classList.remove('show');
+      openSheet('custom-sheet');
+    }
+
+    function startCustomMode() {
+      const txt = document.getElementById('custom-text-input').value.trim();
+      if (txt.length < 20) {
+        document.getElementById('custom-err').classList.add('show');
+        return;
+      }
+      closeSheet('custom-sheet');
+      startArena('custom', txt.split(/\s+/));
+    }
+
+    function onArenaInput(e) {
+      const a = state.arena;
+      if (!a) return;
+      if (!a.started) {
+        a.started = true;
+        state.timerHandle = setInterval(() => {
+          a.timeLeft--;
+          a.elapsed++;
+          if (a.timeLeft <= 0) {
+            a.timeLeft = 0;
+            finishArena();
+          } else {
+            const tEl = document.getElementById('arena-timer');
+            if (tEl) tEl.textContent = toFa(a.timeLeft) + ' ثانیه';
+          }
+        }, 1000);
+      }
+
+      const val = e.target.value;
+      const target = a.words[a.index];
+
+      // Weak-key accuracy drill: block mistake with shake!
+      if (a.mode === 'weak_key' && val.length > 0 && !target.startsWith(val.trim())) {
+        e.target.classList.add('shake');
+        setTimeout(() => e.target.classList.remove('shake'), 260);
+        return;
+      }
+
+      if (val.endsWith(' ')) {
+        const typed = val.trim();
+        if (!typed) { e.target.value = ''; return; }
+        const isOk = typed === target;
+        a.statuses[a.index] = isOk ? 'ok' : 'err';
+        if (a.mode === 'survival') {
+          if (isOk) { a.timeLeft += 2; a.deltaText = '+۲ ثانیه'; a.deltaColor = 'var(--md-success)'; }
+          else { a.timeLeft = Math.max(0, a.timeLeft - 3); a.deltaText = '-۳ ثانیه'; a.deltaColor = 'var(--md-danger)'; }
+        }
+        a.index++;
+        e.target.value = '';
+        if (a.index >= a.words.length || a.timeLeft <= 0) { finishArena(); return; }
+        render();
+        setTimeout(() => {
+          const inp = document.getElementById('typing-input');
+          if (inp) inp.focus();
+        }, 10);
+      }
+    }
+
+    function finishArena() {
+      stopTimer();
+      const a = state.arena;
+      const correct = a.statuses.filter((s) => s === 'ok').length;
+      const wrong = a.statuses.filter((s) => s === 'err').length;
+      const total = correct + wrong;
+      if (total === 0) {
+        state.lastResult = { empty: true };
+      } else {
+        const mins = Math.max(a.elapsed, 5) / 60;
+        const netWpm = Math.round(correct / mins);
+        const acc = Math.round((correct / total) * 100);
+        state.sessions.unshift({ id: Date.now(), mode: a.mode, netWpm, acc, correct, wrong });
+        state.streak = Math.max(state.streak, 1);
+        state.lastResult = { empty: false, netWpm, acc, correct, wrong, mode: a.mode };
+      }
+      state.screen = 'result';
+      render();
+    }
+
+    function render() {
+      const topL = document.getElementById('topbar-left');
+      const topR = document.getElementById('topbar-right');
+      const body = document.getElementById('app-body');
+      const nav = document.getElementById('bottom-nav');
+
+      const showNav = ['home', 'stats', 'profile'].includes(state.screen);
+      nav.style.display = showNav ? 'grid' : 'none';
+      document.querySelectorAll('.bnav-item').forEach((el, idx) => {
+        el.classList.toggle('active', ['home', 'stats', 'profile'][idx] === state.screen);
+      });
+
+      const roleBadge = state.role === 'pro'
+        ? `<span class="badge badge-pro">PRO</span>`
+        : state.role === 'free'
+          ? `<span class="badge badge-free">عضو رایگان</span>`
+          : `<span class="badge badge-guest">مهمان</span>`;
+
+      if (state.screen === 'arena') {
+        const a = state.arena;
+        topL.innerHTML = `<button class="btn btn-secondary btn-sm" onclick="switchTab('home')">خروج</button><span>میدان تایپ</span>`;
+        topR.innerHTML = `<span id="arena-timer" class="badge badge-free">${toFa(a.timeLeft)} ثانیه</span>`;
+        const wordsHtml = a.words.slice(0, 22).map((w, idx) => {
+          const cls = idx === a.index ? 'w-cur' : a.statuses[idx] === 'ok' ? 'w-ok' : a.statuses[idx] === 'err' ? 'w-err' : '';
+          return `<span class="${cls}">${w}</span>`;
+        }).join('');
+        body.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="muted">${a.mode === 'weak_key' ? 'حالت دقت: غلط اصلاح نشود، جلو نمی‌رود' : 'با زدن فاصله (Space) به کلمه بعد برو'}</span>
+            ${a.deltaText ? `<span class="delta-pill" style="color:${a.deltaColor};">${a.deltaText}</span>` : ''}
+          </div>
+          <div class="word-box">${wordsHtml}</div>
+          <input id="typing-input" class="input" placeholder="شروع به تایپ کن..." oninput="onArenaInput(event)" autocomplete="off" />
+          <div style="display:flex; gap:8px; margin-top:var(--space-3);">
+            <button class="btn btn-secondary" style="flex:1;" onclick="startArena('${a.mode}')">شروع مجدد</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="finishArena()">پایان و نتیجه</button>
+          </div>`;
+        return;
+      }
+
+      if (state.screen === 'result') {
+        topL.innerHTML = `<button class="btn btn-secondary btn-sm" onclick="switchTab('home')">خانه</button><span>نتیجه تست</span>`;
+        topR.innerHTML = roleBadge;
+        const r = state.lastResult;
+        if (r.empty) {
+          body.innerHTML = `
+            <div class="empty-box">
+              <p style="margin:0 0 var(--space-3); font-weight:700;">تستی ثبت نشد — دوباره شروع کن!</p>
+              <button class="btn btn-primary" onclick="startArena('standard')">تلاش مجدد</button>
+            </div>`;
+          return;
+        }
+        const weakHtml = r.acc === 100
+          ? `<div class="card" style="background:var(--md-success-container);color:var(--md-on-success-container);font-weight:700;text-align:center;">بی‌نقص! هیچ حرف پراشتباهی پیدا نشد.</div>`
+          : `<div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:var(--text-sm);">۳ حرف پراشتباه شما</strong>
+                <span class="badge badge-err">تحلیل رایگان</span>
+              </div>
+              <div style="display:flex;gap:8px;margin-bottom:var(--space-3);">
+                ${state.weakKeys.map((k) => `<div style="flex:1;background:var(--md-surface-container);padding:8px;border-radius:10px;text-align:center;"><strong>${k.char}</strong><div class="muted">${toFa(k.errPct)}٪ خطا</div></div>`).join('')}
+              </div>
+              <button class="btn btn-primary" style="width:100%;" onclick="startArena('weak_key')">
+                تمرین اختصاصی همین حروف ${state.role !== 'pro' ? '<span class="badge badge-pro">PRO</span>' : ''}
+              </button>
+            </div>`;
+        body.innerHTML = `
+          <div class="hero-card" style="text-align:center;">
+            <div style="font-size:12px;opacity:0.9;">سرعت خالص (Net WPM)</div>
+            <div style="font-size:2.4rem;font-weight:900;">${toFa(r.netWpm)}</div>
+            <div style="display:flex;justify-content:center;gap:16px;font-size:var(--text-xs);margin-top:6px;">
+              <span>دقت: <strong>${toFa(r.acc)}٪</strong></span>
+              <span>درست: <strong>${toFa(r.correct)}</strong></span>
+              <span>غلط: <strong>${toFa(r.wrong)}</strong></span>
+            </div>
+          </div>
+          ${weakHtml}
+          <button class="btn btn-tonal" style="width:100%;" onclick="startArena('${r.mode}')">تکرار همین تست</button>`;
+        return;
+      }
+
+      topL.innerHTML = `<span>تایپ‌رعد</span>`;
+      topR.innerHTML = roleBadge;
+
+      if (state.screen === 'home') {
+        const best = state.sessions.length ? Math.max(...state.sessions.map((s) => s.netWpm)) : 0;
+        const weakCard = state.sessions.length < 3
+          ? `<div class="card">
+              <strong style="font-size:var(--text-sm);">آنالیز هوشمند غلط‌ها</strong>
+              <p class="muted" style="margin:4px 0 0;">${toFa(state.sessions.length)} از ۳ تست انجام شده تا ۳ حرف پراشتباهت کشف بشه!</p>
+            </div>`
+          : `<div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:var(--text-sm);">۳ حرف پراشتباه فعلی</strong>
+                <button class="btn btn-tonal btn-sm" onclick="startArena('weak_key')">تمرین دقت ${state.role !== 'pro' ? '🔒' : ''}</button>
+              </div>
+              <div style="display:flex;gap:8px;">
+                ${state.weakKeys.map((k) => `<span class="badge badge-err">${k.char} (${toFa(k.errPct)}٪)</span>`).join('')}
+              </div>
+            </div>`;
+
+        body.innerHTML = `
+          <div style="display:flex; gap:8px; margin-bottom:var(--space-3);">
+            <div class="card" style="flex:1;margin:0;">
+              <div class="muted">استریک روزانه</div>
+              <strong style="font-size:var(--text-lg); color:var(--md-warning);">${toFa(state.streak)} روز</strong>
+            </div>
+            <div class="card" style="flex:1;margin:0;">
+              <div class="muted">بهترین رکورد</div>
+              <strong style="font-size:var(--text-lg); color:var(--md-primary);">${best ? toFa(best) + ' WPM' : '--'}</strong>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <strong style="font-size:var(--text-lg); display:block; margin-bottom:4px;">تست سرعت ۶۰ ثانیه‌ای</strong>
+            <p style="margin:0 0 var(--space-3); font-size:var(--text-xs); opacity:0.9;">فارسی روان، بدون سخت‌گیری نیم‌فاصله</p>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-white" style="flex:2;" onclick="startArena('standard')">شروع تست ۶۰ ثانیه</button>
+              <button class="btn" style="flex:1;background:rgba(255,255,255,0.2);color:#fff;" onclick="startArena('daily')">چالش روزانه</button>
+            </div>
+          </div>
+
+          <div class="card survival-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <strong>حالت بقا (Survival 15s)</strong>
+                <div style="font-size:11px; opacity:0.9;">هر کلمه درست +۲s، هر غلط -۳s</div>
+              </div>
+              <button class="btn btn-white btn-sm" onclick="startArena('survival')">${state.role === 'pro' ? 'شروع' : 'PRO 🔒'}</button>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <strong style="font-size:var(--text-sm);">تمرین با متن دلخواه</strong>
+              <div class="muted">متن جزوه یا پیام کاری خودت رو تمرین کن</div>
+            </div>
+            <button class="btn btn-tonal btn-sm" onclick="openCustomSheet()">${state.role === 'pro' ? 'ورود متن' : 'PRO 🔒'}</button>
+          </div>
+          ${weakCard}`;
+      } else if (state.screen === 'stats') {
+        if (state.sessions.length === 0) {
+          body.innerHTML = `
+            <div class="empty-box">
+              <p style="margin:0 0 var(--space-3); font-size:var(--text-sm);">آماده‌ای اولین رکوردت رو بزنی؟ هنوز تستی ثبت نشده.</p>
+              <button class="btn btn-primary" onclick="startArena('standard')">شروع اولین تست</button>
+            </div>`;
+          return;
+        }
+        const syncBanner = state.role === 'guest'
+          ? `<div class="card" style="background:var(--md-primary-container);color:var(--md-on-primary-container);font-size:var(--text-xs);">حالت مهمان: رکوردها فقط روی این گوشی ذخیره می‌شن.</div>`
+          : state.role === 'free'
+            ? `<div class="card" style="background:var(--md-success-container);color:var(--md-on-success-container);font-size:var(--text-xs);">همگام‌سازی ابری فعال است (نمایش تا ۵ رکورد آخر).</div>`
+            : `<div class="card"><strong style="font-size:var(--text-sm);">نمودار رشد WPM (ویژه PRO)</strong>
+                <div class="bar-chart">${state.sessions.slice(0, 6).reverse().map((s) => `<div class="bar-col"><div class="bar-fill" style="height:${Math.min(100, s.netWpm * 2)}%;"></div><span style="font-size:10px;">${toFa(s.netWpm)}</span></div>`).join('')}</div>
+              </div>`;
+
+        const list = (state.role === 'pro' ? state.sessions : state.sessions.slice(0, 5)).map((s) => `
+          <div class="card" style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px;">
+            <div><strong style="font-size:var(--text-sm);">${toFa(s.netWpm)} WPM</strong><div class="muted">حالت: ${s.mode}</div></div>
+            <span class="badge badge-ok">دقت ${toFa(s.acc)}٪</span>
+          </div>`).join('');
+
+        body.innerHTML = `${syncBanner}<div class="muted" style="margin-bottom:8px;font-weight:700;">تاریخچه تست‌ها</div>${list}`;
+      } else {
+        body.innerHTML = `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong>وضعیت حساب و پلن</strong>
+              ${roleBadge}
+            </div>
+            <p class="muted" style="margin:0 0 var(--space-3);">
+              ${state.role === 'pro' ? 'تمام امکانات تایپ‌رعد پرو (تمرین حروف ضعیف، حالت بقا و متن دلخواه) فعال است.' : 'برای باز کردن تمرین اختصاصی حروف ضعیف و حالت بقا به نسخه پرو ارتقا بده.'}
+            </p>
+            ${state.role !== 'pro' ? `<button class="btn btn-primary" style="width:100%;" onclick="openSheet('pro-sheet')">ارتقا به پرو (۴۹ ماهانه / ۱۹۹ دائمی)</button>` : ''}
+          </div>
+          <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div><strong>تم ظاهری</strong><div class="muted">کاغذ تمرین روشن / تمرکز شب</div></div>
+            <button class="btn btn-tonal btn-sm" onclick="toggleTheme()">تغییر تم</button>
+          </div>`;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>

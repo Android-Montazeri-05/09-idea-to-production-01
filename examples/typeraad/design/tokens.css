@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  /* Studio Chrome */
+  --studio-bg: #E6ECF4;
+  --studio-surface: #FFFFFF;
+  --studio-text: #0F172A;
+  --studio-muted: #475569;
+  --studio-border: #CBD5E1;
+
+  /* =========================================================
+     LIGHT THEME: «کاغذ تمرین» (TypeRaad Light)
+     ========================================================= */
+  --md-primary: #2563EB;
+  --md-on-primary: #FFFFFF;
+  --md-primary-hover: #1D4ED8;
+  --md-primary-container: #DBEAFE;
+  --md-on-primary-container: #1E3A8A;
+
+  --md-secondary: #7C3AED;
+  --md-on-secondary: #FFFFFF;
+  --md-secondary-container: #EDE9FE;
+  --md-on-secondary-container: #4C1D95;
+
+  --md-success: #10B981;
+  --md-on-success: #FFFFFF;
+  --md-success-container: #D1FAE5;
+  --md-on-success-container: #065F46;
+
+  --md-danger: #EF4444;
+  --md-on-danger: #FFFFFF;
+  --md-danger-container: #FEE2E2;
+  --md-on-danger-container: #991B1B;
+
+  --md-warning: #F59E0B;
+  --md-on-warning: #FFFFFF;
+  --md-warning-container: #FEF3C7;
+  --md-on-warning-container: #92400E;
+
+  --md-bg: #F8FAFC;
+  --md-on-bg: #0F172A;
+  --md-surface: #FFFFFF;
+  --md-on-surface: #0F172A;
+  --md-on-surface-muted: #64748B;
+  --md-surface-container-low: #F8FAFC;
+  --md-surface-container: #F1F5F9;
+  --md-surface-container-high: #E2E8F0;
+  --md-outline: #94A3B8;
+  --md-outline-variant: #E2E8F0;
+
+  /* Typography */
+  --font-sans: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.1);
+  --shadow-phone: 0 30px 60px -15px rgba(15, 23, 42, 0.38), inset 0 0 0 2px #334155;
+}
+
+.theme-dark {
+  /* =========================================================
+     DARK THEME: «تمرکز شب» (TypeRaad Night)
+     ========================================================= */
+  --md-primary: #60A5FA;
+  --md-on-primary: #0F172A;
+  --md-primary-hover: #3B82F6;
+  --md-primary-container: #1E3A8A;
+  --md-on-primary-container: #DBEAFE;
+
+  --md-secondary: #A78BFA;
+  --md-on-secondary: #1E1B4B;
+  --md-secondary-container: #4C1D95;
+  --md-on-secondary-container: #EDE9FE;
+
+  --md-success: #34D399;
+  --md-on-success: #064E3B;
+  --md-success-container: #064E3B;
+  --md-on-success-container: #A7F3D0;
+
+  --md-danger: #F87171;
+  --md-on-danger: #7F1D1D;
+  --md-danger-container: #450A0A;
+  --md-on-danger-container: #FECACA;
+
+  --md-warning: #FBBF24;
+  --md-on-warning: #451A03;
+  --md-warning-container: #451A03;
+  --md-on-warning-container: #FDE68A;
+
+  --md-bg: #090D16;
+  --md-on-bg: #F1F5F9;
+  --md-surface: #111827;
+  --md-on-surface: #F1F5F9;
+  --md-on-surface-muted: #94A3B8;
+  --md-surface-container-low: #151E2E;
+  --md-surface-container: #1E293B;
+  --md-surface-container-high: #283548;
+  --md-outline: #64748B;
+  --md-outline-variant: #283548;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background-color: var(--studio-bg);
+  color: var(--studio-text);
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تایپ‌رعد | دیزاین سیستم</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    .studio-bar {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--studio-surface); border-bottom: 1px solid var(--studio-border);
+      padding: var(--space-3) var(--space-6);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-3);
+    }
+    .studio-title { display: flex; align-items: center; gap: var(--space-3); font-weight: 900; font-size: var(--text-base); }
+    .studio-pill { font-size: var(--text-xs); background: #DBEAFE; color: #1D4ED8; padding: 3px 12px; border-radius: var(--radius-full); font-weight: 700; }
+    .theme-toggle {
+      padding: var(--space-2) var(--space-4); border-radius: var(--radius-full);
+      border: 1px solid var(--studio-border); background: var(--studio-surface);
+      color: var(--studio-text); font-weight: 700; font-size: var(--text-xs); cursor: pointer;
+    }
+    .canvas-wrap { max-width: 1020px; margin: var(--space-6) auto; padding: 0 var(--space-4); }
+    .ds-canvas {
+      background: var(--md-bg); color: var(--md-on-bg); border-radius: var(--radius-xl);
+      padding: var(--space-6); border: 1px solid var(--md-outline-variant); box-shadow: var(--shadow-md);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .ds-header {
+      margin-bottom: var(--space-6); padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--md-outline-variant);
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: var(--space-3);
+    }
+    .ds-header h1 { margin: 0 0 4px; font-size: var(--text-2xl); font-weight: 900; }
+    .ds-header p { margin: 0; color: var(--md-on-surface-muted); font-size: var(--text-sm); }
+    .section {
+      background: var(--md-surface); border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-lg); padding: var(--space-5); margin-bottom: var(--space-5); box-shadow: var(--shadow-sm);
+    }
+    .section-title { margin: 0 0 var(--space-4); font-size: var(--text-lg); font-weight: 800; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: var(--space-3); }
+    .swatch { border: 1px solid var(--md-outline-variant); border-radius: var(--radius-md); overflow: hidden; background: var(--md-surface-container-low); }
+    .swatch-color { height: 54px; display: flex; align-items: flex-end; padding: var(--space-2); font-size: 11px; font-weight: 700; }
+    .swatch-meta { padding: var(--space-2) var(--space-3); font-size: var(--text-xs); }
+    .swatch-meta strong { display: block; }
+    .swatch-meta code { color: var(--md-on-surface-muted); font-size: 11px; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-md);
+      border: 1px solid transparent; font-size: var(--text-sm); font-weight: 700; cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-primary { background: var(--md-primary); color: var(--md-on-primary); }
+    .btn-secondary { background: var(--md-secondary); color: var(--md-on-secondary); }
+    .btn-tonal { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .btn-outline { background: var(--md-surface-container); color: var(--md-on-surface); border-color: var(--md-outline-variant); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: var(--radius-full); font-size: var(--text-xs); font-weight: 700; }
+    .badge-guest { background: var(--md-surface-container); color: var(--md-on-surface-muted); border: 1px solid var(--md-outline-variant); }
+    .badge-free { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .badge-pro { background: var(--md-warning-container); color: var(--md-on-warning-container); }
+    .badge-survival { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+    .word-box {
+      background: var(--md-surface-container-low); border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-md); padding: var(--space-4); font-size: var(--text-lg); font-weight: 700;
+      display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .w-ok { color: var(--md-success); }
+    .w-err { color: var(--md-danger); background: var(--md-danger-container); padding: 0 6px; border-radius: 6px; text-decoration: underline; }
+    .w-cur { background: var(--md-primary-container); color: var(--md-on-primary-container); padding: 0 8px; border-radius: 6px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); }
+    .field label { display: block; font-size: var(--text-xs); font-weight: 700; margin-bottom: 4px; color: var(--md-on-surface-muted); }
+    .input {
+      width: 100%; min-height: 44px; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md);
+      border: 1.5px solid var(--md-outline-variant); background: var(--md-surface-container-low); color: var(--md-on-surface); font-size: var(--text-sm);
+    }
+    .input:focus { outline: none; border-color: var(--md-primary); background: var(--md-surface); }
+    .input-error { border-color: var(--md-danger); background: var(--md-danger-container); color: var(--md-on-danger-container); }
+    .err-msg { color: var(--md-danger); font-size: var(--text-xs); font-weight: 600; margin-top: 4px; }
+    .empty-state {
+      border: 1.5px dashed var(--md-outline-variant); background: var(--md-surface-container-low);
+      border-radius: var(--radius-lg); padding: var(--space-6); text-align: center; color: var(--md-on-surface-muted);
+    }
+    .bottom-nav-demo {
+      display: grid; grid-template-columns: repeat(3, 1fr); background: var(--md-surface-container);
+      border-radius: var(--radius-lg); padding: 6px; max-width: 380px; border: 1px solid var(--md-outline-variant);
+    }
+    .nav-item { text-align: center; padding: 8px; border-radius: var(--radius-md); font-size: var(--text-xs); font-weight: 700; color: var(--md-on-surface-muted); }
+    .nav-item.active { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+  </style>
+</head>
+<body>
+  <div class="studio-bar">
+    <div class="studio-title">
+      <span>تایپ‌رعد — دیزاین سیستم</span>
+      <span class="studio-pill">design/tokens.css</span>
+    </div>
+    <button class="theme-toggle" onclick="toggleTheme()" id="theme-label">تغییر به تم تاریک (تمرکز شب)</button>
+  </div>
+
+  <div class="canvas-wrap">
+    <div id="ds-root" class="ds-canvas">
+      <header class="ds-header">
+        <div>
+          <h1>دیزاین سیستم «تایپ‌رعد»</h1>
+          <p>هویت بصری مبتنی بر سرعت، دقت و تمرکز (بدون استرس در تمرین روزانه موبایل)</p>
+        </div>
+        <span class="badge badge-pro">KMP • RTL • 44px Touch</span>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">۱. پالت رنگی و چرایی انتخاب</h2>
+        <div class="swatch-grid">
+          <div class="swatch"><div class="swatch-color" style="background:var(--md-primary);color:var(--md-on-primary);">Primary</div><div class="swatch-meta"><strong>آبی کبالت (#2563EB)</strong><code>سرعت و تمرکز بی‌استرس</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:var(--md-secondary);color:var(--md-on-secondary);">Survival</div><div class="swatch-meta"><strong>بنفش نیلی (#7C3AED)</strong><code>هیجان حالت بقا</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:var(--md-success);color:var(--md-on-success);">Correct</div><div class="swatch-meta"><strong>سبز زمردی (#10B981)</strong><code>کلمه صحیح و +2s</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:var(--md-danger);color:var(--md-on-danger);">Typo</div><div class="swatch-meta"><strong>قرمز مرجانی (#EF4444)</strong><code>غلط تایپی و -3s</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:var(--md-warning);color:var(--md-on-warning);">Streak/PRO</div><div class="swatch-meta"><strong>کهربایی (#F59E0B)</strong><code>استریک روزانه و پرو</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:var(--md-surface-container);color:var(--md-on-surface);">Surface</div><div class="swatch-meta"><strong>سطح ثانویه</strong><code>تفکیک کارت‌ها</code></div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">۲. تایپوگرافی و پیش‌نمایش میدان تایپ</h2>
+        <p style="font-size:var(--text-2xl);font-weight:900;margin:0 0 6px;">۴۸ WPM • ۹۴٪ دقت</p>
+        <p style="font-size:var(--text-sm);color:var(--md-on-surface-muted);margin:0 0 var(--space-3);">فونت وزیرمتن همراه با اعداد هم‌عرض (tabular-nums) تا تایمر نلرزد.</p>
+        <div class="word-box">
+          <span class="w-ok">تمرین</span>
+          <span class="w-ok">روزانه</span>
+          <span class="w-err">تایپ</span>
+          <span class="w-cur">موبایل</span>
+          <span>سرعت</span>
+          <span>دقت</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">۳. نشانگر نقش‌ها (Actors) و دکمه‌ها</h2>
+        <div class="row" style="margin-bottom:var(--space-4);">
+          <span class="badge badge-guest">مهمان (آفلاین)</span>
+          <span class="badge badge-free">ثبت‌نام‌شده رایگان</span>
+          <span class="badge badge-pro">کاربر پرو PRO</span>
+          <span class="badge badge-survival">حالت بقا (15s)</span>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary">شروع تست ۶۰ ثانیه‌ای</button>
+          <button class="btn btn-secondary">شروع حالت بقا</button>
+          <button class="btn btn-tonal">تمرین حروف ضعیف</button>
+          <button class="btn btn-outline">تغییر متن</button>
+          <button class="btn btn-primary" disabled>غیرفعال</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">۴. ورودی متن دلخواه (عادی و خطا)</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label>متن دلخواه (حالت عادی)</label>
+            <input class="input" type="text" value="این متن برای تمرین سرعت تایپ فارسی است." />
+          </div>
+          <div class="field">
+            <label>متن دلخواه (حالت خطا)</label>
+            <input class="input input-error" type="text" value="سلام" />
+            <div class="err-msg">متن باید حداقل ۲۰ کاراکتر باشد.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">۵. حالت خالی و نوار ناوبری پایین</h2>
+        <div class="empty-state" style="margin-bottom:var(--space-4);">
+          <p style="margin:0 0 var(--space-3);font-size:var(--text-sm);">آماده‌ای اولین رکوردت رو بزنی؟ هنوز تستی ثبت نشده.</p>
+          <button class="btn btn-primary">شروع اولین تست</button>
+        </div>
+        <div class="bottom-nav-demo">
+          <div class="nav-item active">خانه</div>
+          <div class="nav-item">آمار</div>
+          <div class="nav-item">پروفایل و پرو</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const root = document.getElementById('ds-root');
+      const isDark = root.classList.toggle('theme-dark');
+      document.getElementById('theme-label').textContent = isDark
+        ? 'تغییر به تم روشن (کاغذ تمرین)'
+        : 'تغییر به تم تاریک (تمرکز شب)';
+    }
+  </script>
+</body>
+</html>
