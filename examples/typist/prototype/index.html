@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پروتوتایپ تعاملی تایپیست | Editorial Neo-Bento</title>
+  <link rel="stylesheet" href="../design/tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: var(--leading-normal);
+      background:
+        radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--bento-mint) 48%, transparent), transparent 36%),
+        radial-gradient(circle at 88% 86%, color-mix(in srgb, var(--bento-periwinkle) 18%, transparent), transparent 36%),
+        var(--bg);
+      color: var(--on-bg);
+      transition: background-color var(--duration-normal) var(--ease-standard),
+                  color var(--duration-normal) var(--ease-standard);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==================== Top Prototype Control Bar ==================== */
+    .proto-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .proto-bar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .proto-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: var(--text-caption);
+    }
+
+    .proto-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--bento-obsidian);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      position: relative;
+    }
+    .theme-dark .proto-mark { background: var(--bento-mint); color: var(--bento-ink); }
+    .proto-mark::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      width: 9px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--bento-coral);
+    }
+
+    .screen-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--bento-obsidian);
+      color: #fff;
+      font-weight: 700;
+    }
+    .theme-dark .screen-pill { background: var(--bento-periwinkle); color: #151719; }
+
+    .proto-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 12px;
+      color: var(--on-surface-muted);
+    }
+
+    .ctrl-select {
+      border: none;
+      background: transparent;
+      color: var(--on-bg);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-emphasized), background-color 140ms;
+    }
+    .ctrl-btn:hover { background: var(--surface-container); }
+    .ctrl-btn:active { transform: scale(0.95); }
+    .ctrl-btn.is-active {
+      background: var(--bento-marigold);
+      color: #151719;
+      border-color: #151719;
+    }
+
+    /* ==================== Stage & Mobile Bezel ==================== */
+    .stage {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 22px 16px 38px;
+      min-height: calc(100vh - 58px);
+    }
+
+    .phone-frame {
+      width: 392px;
+      max-width: 100%;
+      height: 812px;
+      max-height: calc(100vh - 96px);
+      min-height: 640px;
+      background: var(--bg);
+      border: 9px solid #151719;
+      border-radius: 44px;
+      box-shadow: 0 30px 70px rgba(21, 23, 25, 0.24), 0 4px 14px rgba(21, 23, 25, 0.12);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transition: background-color var(--duration-normal) var(--ease-standard);
+    }
+    .theme-dark .phone-frame {
+      border-color: #2A2E33;
+      box-shadow: 0 32px 76px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255,255,255,0.06);
+    }
+
+    .status-bar {
+      height: 36px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--on-surface-muted);
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .status-notch {
+      width: 88px;
+      height: 20px;
+      border-radius: 99px;
+      background: #151719;
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+    }
+    .theme-dark .status-notch { background: #0A0B0C; }
+
+    .app-viewport {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .app-viewport::-webkit-scrollbar { width: 4px; }
+    .app-viewport::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    .screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 16px 20px;
+      gap: 13px;
+      animation: screenIn 220ms var(--ease-emphasized);
+    }
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== Unified Floating Obsidian Bottom Nav ==================== */
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin: 4px 12px 12px;
+      padding: 7px;
+      background: #151719;
+      border-radius: 26px;
+      flex-shrink: 0;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    }
+    .theme-dark .bottom-nav {
+      background: #0D0F10;
+      border: 1px solid #2C3136;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: #9BA49E;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 19px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      min-height: 50px;
+      justify-content: center;
+      transition: background-color 160ms var(--ease-standard), color 160ms, transform 140ms;
+    }
+    .nav-tab:active { transform: scale(0.94); }
+    .nav-tab.active {
+      background: var(--bento-mint);
+      color: #151719;
+    }
+    .nav-tab svg { width: 19px; height: 19px; }
+
+    /* ==================== Unified Neo-Bento Cards & Surfaces ==================== */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 2px 4px;
+    }
+    .app-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--on-surface-muted);
+      font-weight: 500;
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .wrap { flex-wrap: wrap; }
+
+    /* Clean Unified Card Geometry (24px radius across the entire app!) */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+    }
+    .bento {
+      border-radius: 26px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bento-periwinkle {
+      background: var(--bento-periwinkle);
+      color: #151719;
+      background-image: radial-gradient(rgba(21,23,25,0.08) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+    .bento-coral {
+      background: var(--bento-coral);
+      color: #151719;
+    }
+    .bento-marigold {
+      background: var(--bento-marigold);
+      color: #151719;
+    }
+    .bento-mint {
+      background: var(--bento-mint);
+      color: #151719;
+    }
+    .bento-obsidian {
+      background: #151719;
+      color: #F4F7F5;
+    }
+    .theme-dark .bento-obsidian { background: #262A2E; border: 1.5px solid #3C4248; }
+    .bento .muted-ink { color: rgba(21, 23, 25, 0.76); font-size: 12px; font-weight: 600; }
+
+    /* Signature Pill & Circular Controls */
+    .ink-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: #151719;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .ink-pill.is-soft {
+      background: rgba(255, 255, 255, 0.86);
+      color: #151719;
+    }
+
+    .circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: #FFFFFF;
+      color: #151719;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 140ms var(--ease-emphasized);
+    }
+    .circle-btn:hover { transform: scale(1.06); }
+    .circle-btn:active { transform: scale(0.92); }
+    .circle-btn.is-dark { background: #151719; color: #FFFFFF; }
+    .circle-btn.is-surface {
+      background: var(--surface);
+      color: var(--on-surface);
+      border: 1.5px solid var(--border);
+    }
+
+    /* Unified Pill Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 99px;
+      border: 1.5px solid transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-emphasized), background-color 140ms, border-color 140ms;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+    .btn-sm { min-height: 38px; padding: 0 13px; font-size: 12px; }
+
+    .btn-obsidian { background: #151719; color: #FFFFFF; }
+    .theme-dark .btn-obsidian { background: var(--bento-mint); color: #151719; }
+    .btn-surface { background: var(--surface); color: var(--on-surface); border-color: var(--border-strong); }
+    .btn-surface:hover { background: var(--surface-container); }
+    .btn-mint { background: var(--bento-mint); color: #151719; }
+    .btn-marigold { background: var(--bento-marigold); color: #151719; }
+    .btn-coral { background: var(--bento-coral); color: #151719; }
+    .btn-ghost { background: transparent; color: var(--on-surface); }
+    .btn-ghost:hover { background: var(--surface-container); }
+    .btn-danger { background: var(--danger-container); color: var(--on-danger-container); }
+    .btn-danger:hover { background: var(--danger); color: var(--on-danger); }
+
+    /* Unified Role & Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .role-guest      { background: var(--surface); color: var(--on-surface); border: 1.5px solid var(--border); }
+    .role-registered { background: var(--bento-mint); color: #151719; }
+    .role-pro        { background: var(--bento-marigold); color: #151719; }
+    .role-editor     { background: var(--bento-periwinkle); color: #151719; }
+    .role-admin      { background: #151719; color: #F4F7F5; }
+    .theme-dark .role-admin { background: #F4F7F5; color: #151719; }
+    .badge-success   { background: var(--success-container); color: var(--on-success-container); }
+    .badge-warning   { background: var(--warning-container); color: var(--on-warning-container); }
+    .badge-info      { background: var(--info-container); color: var(--on-info-container); }
+    .badge-danger    { background: var(--danger-container); color: var(--on-danger-container); }
+
+    /* Icon Tile for Settings & Cards (Cohesive Rounded-Square Tiles!) */
+    .icon-tile {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .icon-tile.is-mint { background: var(--bento-mint); color: #151719; }
+    .icon-tile.is-marigold { background: var(--bento-marigold); color: #151719; }
+    .icon-tile.is-coral { background: var(--bento-coral); color: #151719; }
+    .icon-tile.is-periwinkle { background: var(--bento-periwinkle); color: #151719; }
+    .icon-tile.is-dark { background: #151719; color: #FFFFFF; }
+    .icon-tile.is-danger { background: var(--danger-container); color: var(--on-danger-container); }
+
+    /* 7-Day Circular Streak Pills (S-02) */
+    .day-pills {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+    }
+    .day-col small { display: block; font-size: 10px; font-weight: 800; color: rgba(21,23,25,0.72); margin-bottom: 5px; }
+    .day-circle {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.92);
+      color: #151719;
+      font-size: 10.5px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      transition: transform 140ms;
+    }
+    .day-circle.active { background: #151719; color: #FFFFFF; transform: scale(1.06); }
+    .day-circle.dim { background: rgba(255,255,255,0.42); color: rgba(21,23,25,0.5); }
+
+    /* Weak Key Tactile Pills */
+    .key-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.92);
+      color: #151719;
+      padding: 5px 11px 5px 6px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .key-glyph {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #151719;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* Quick Bento Action Pair (S-02 bottom) */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+    .quick-card {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--on-surface);
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: start;
+      transition: transform 140ms var(--ease-emphasized), border-color 140ms;
+    }
+    .quick-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .quick-card strong { font-size: 13.5px; font-weight: 800; }
+    .quick-card span.sub { font-size: 11px; color: var(--on-surface-muted); }
+
+    /* ==================== Interactive Striped Bar Chart (S-05) ==================== */
+    .coral-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+      align-items: end;
+      height: 118px;
+      padding-top: 26px;
+    }
+    .cb-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+      position: relative;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+      font-family: inherit;
+    }
+    .cb-pill {
+      width: 100%;
+      border-radius: 10px;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(21,23,25,0.16),
+        rgba(21,23,25,0.16) 4px,
+        rgba(255,255,255,0.22) 4px,
+        rgba(255,255,255,0.22) 8px
+      );
+      border: 1.5px solid rgba(21,23,25,0.18);
+      transition: height 260ms var(--ease-emphasized), background 160ms;
+    }
+    .cb-col.active .cb-pill {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(198,234,226,0.96),
+        rgba(198,234,226,0.96) 5px,
+        rgba(255,255,255,0.72) 5px,
+        rgba(255,255,255,0.72) 9px
+      );
+      border-color: #151719;
+    }
+    .cb-tip {
+      position: absolute;
+      top: -24px;
+      background: #151719;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 99px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .cb-lbl { font-size: 10.5px; font-weight: 700; color: #151719; padding: 1px 6px; border-radius: 99px; }
+    .cb-col.active .cb-lbl { background: #151719; color: #FFFFFF; }
+
+    /* Joined Pill Selector */
+    .joined-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .joined-pills.is-2 { grid-template-columns: repeat(2, 1fr); }
+    .jp-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background-color 140ms, color 140ms;
+    }
+    .jp-btn + .jp-btn { border-inline-start: 1.5px solid var(--border-strong); }
+    .jp-btn.active { background: #151719; color: #FFFFFF; }
+    .theme-dark .jp-btn.active { background: var(--bento-mint); color: #151719; }
+
+    /* Stacked Overlapping Deck (S-06) */
+    .pack-deck { display: flex; flex-direction: column; }
+    .pack-card {
+      border: 1.5px solid rgba(21,23,25,0.12);
+      width: 100%;
+      font-family: inherit;
+      text-align: start;
+      border-radius: 26px 26px 0 0;
+      padding: 18px 16px 36px;
+      margin-bottom: -18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 180ms var(--ease-emphasized);
+    }
+    .pack-card:hover { transform: translateY(-5px); }
+    .pack-card:last-child { border-radius: 26px; margin-bottom: 0; padding-bottom: 20px; }
+    .pack-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* ==================== Typing Canvas (S-03) — 100% Calm Matte ==================== */
+    .typing-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .progress-bar {
+      height: 5px;
+      border-radius: 99px;
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-bar > span { display: block; height: 100%; background: var(--primary); transition: width 140ms linear; border-radius: 99px; }
+
+    .typing-box {
+      position: relative;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      min-height: 168px;
+      font-size: var(--text-typing);
+      line-height: var(--leading-typing);
+      font-weight: 500;
+      cursor: text;
+      user-select: none;
+    }
+    .typing-box.focused { border-color: var(--primary); box-shadow: var(--focus-ring); }
+    .typing-box.sz-sm { font-size: var(--text-typing-sm); }
+    .typing-box.sz-md { font-size: var(--text-typing); }
+    .typing-box.sz-lg { font-size: var(--text-typing-lg); }
+
+    .typing-input-hidden {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: text; border: none; outline: none; resize: none; font-size: 16px;
+    }
+    .ch-ok { color: var(--char-correct); }
+    .ch-err {
+      color: var(--char-error);
+      background: var(--char-error-bg);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+      text-decoration-color: var(--char-error);
+      border-radius: 3px;
+    }
+    .ch-cur {
+      background: var(--char-cursor-bg);
+      color: #151719;
+      border-inline-start: 2.5px solid var(--char-cursor-bar);
+      border-radius: 3px;
+      padding-inline: 1px;
+    }
+    .ch-next { color: var(--char-untyped); }
+
+    .lang-chip {
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 99px;
+      background: var(--bento-marigold);
+      color: #151719;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .live-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .live-metric {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 6px;
+    }
+    .live-metric small { display: block; font-size: 11px; color: var(--on-surface-muted); font-weight: 600; }
+    .live-metric strong { font-size: 1.15rem; font-weight: 900; }
+
+    /* Simulated Clean Phone Keyboard */
+    .sim-kb {
+      margin-top: auto;
+      background: var(--surface-container);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sim-kb-row { display: flex; justify-content: center; gap: 4px; }
+    .sim-key {
+      flex: 1; height: 29px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border); border-bottom-width: 2px;
+      color: var(--on-surface-muted); font-size: 11px; font-weight: 700;
+      display: grid; place-items: center;
+    }
+
+    /* Heatmap */
+    .hm-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .hm-key {
+      border-radius: 10px; padding: 7px 2px; text-align: center;
+      font-size: 13px; font-weight: 800; color: #151719;
+    }
+    .hm-key small { display: block; font-size: 9px; font-weight: 700; opacity: 0.78; }
+    .hm-low  { background: var(--bento-mint); }
+    .hm-mid  { background: var(--bento-marigold); }
+    .hm-high { background: var(--bento-coral); }
+
+    /* Forms & Switches */
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12.5px; font-weight: 700; }
+    .input, .textarea {
+      width: 100%; padding: 10px 14px;
+      border-radius: 16px; border: 1.5px solid var(--border-strong);
+      background: var(--bg); color: var(--on-bg);
+      font-family: inherit; font-size: 14px; outline: none;
+    }
+    .input { min-height: 46px; }
+    .textarea { min-height: 110px; resize: vertical; line-height: 1.8; }
+    .input:focus, .textarea:focus { border-color: var(--primary); box-shadow: var(--focus-ring); }
+    .input.is-error { border-color: var(--danger); box-shadow: var(--focus-ring-danger); }
+    .help { font-size: 11.5px; color: var(--on-surface-muted); }
+    .help.is-error { color: var(--danger); font-weight: 700; }
+
+    .switch { position: relative; width: 46px; height: 27px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0; border-radius: 99px;
+      background: var(--surface-container-high);
+      border: 1.5px solid var(--border-strong);
+      cursor: pointer; transition: background-color 150ms;
+    }
+    .slider::before {
+      content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--surface); top: 3px; inset-inline-start: 3px;
+      transition: transform 150ms var(--ease-emphasized);
+      box-shadow: var(--shadow-sm);
+    }
+    .switch input:checked + .slider { background: #151719; border-color: #151719; }
+    .theme-dark .switch input:checked + .slider { background: var(--bento-mint); border-color: var(--bento-mint); }
+    .switch input:checked + .slider::before { transform: translateX(-19px); }
+    .theme-dark .switch input:checked + .slider::before { background: #151719; }
+
+    .list-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 0; border-bottom: 1px solid var(--border);
+    }
+    .list-row:first-child { padding-top: 0; }
+    .list-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .list-row strong { display: block; font-size: 13.5px; font-weight: 700; }
+    .list-row small { display: block; font-size: 11.5px; color: var(--on-surface-muted); }
+
+    /* Modal Sheets */
+    .sheet-backdrop {
+      position: absolute; inset: 0; background: var(--scrim); z-index: 100;
+      display: flex; align-items: flex-end; animation: fadeIn 150ms ease;
+    }
+    .sheet-backdrop.is-center { align-items: center; justify-content: center; padding: 18px; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .sheet {
+      width: 100%; max-height: 88%; overflow-y: auto;
+      background: var(--surface); border-top-left-radius: 28px; border-top-right-radius: 28px;
+      border-top: 1.5px solid var(--border); padding: 14px 18px 22px;
+      animation: sheetUp 220ms var(--ease-emphasized);
+    }
+    .sheet-backdrop.is-center .sheet { border-radius: 26px; border: 1.5px solid var(--border); }
+    @keyframes sheetUp { from { transform: translateY(34px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .sheet-handle { width: 42px; height: 4px; border-radius: 99px; background: var(--border-strong); margin: 0 auto 14px; }
+
+    .locked-overlay { position: relative; border-radius: 14px; overflow: hidden; }
+    .locked-blur { filter: blur(4px); pointer-events: none; user-select: none; opacity: 0.65; }
+    .locked-cta {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: color-mix(in srgb, var(--surface) 45%, transparent);
+    }
+
+    .empty-box {
+      background: var(--surface); border: 1.5px dashed var(--border-strong);
+      border-radius: 24px; padding: 26px 18px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .empty-icon {
+      width: 52px; height: 52px; border-radius: 18px;
+      background: var(--bento-mint); color: #151719;
+      display: grid; place-items: center;
+    }
+
+    /* Snackbar */
+    .snackbar {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      z-index: 300; background: #151719; color: #FFFFFF;
+      padding: 11px 18px; border-radius: 99px;
+      font-size: 12.5px; font-weight: 700; box-shadow: var(--shadow-lg);
+      max-width: min(92vw, 440px); text-align: center;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .theme-dark .snackbar { background: var(--bento-mint); color: #151719; }
+
+    /* Web Admin Panel (A-01 / A-02) */
+    .admin-frame {
+      width: 100%; max-width: 1140px; min-height: 670px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 28px; box-shadow: var(--shadow-lg);
+      display: grid; grid-template-columns: 235px 1fr; overflow: hidden;
+    }
+    .admin-side {
+      background: #151719; color: #F4F7F5;
+      padding: 22px 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .admin-nav-btn {
+      width: 100%; border: none; background: transparent; color: #A7B0AA;
+      font-family: inherit; font-size: 13px; font-weight: 700;
+      padding: 11px 14px; border-radius: 16px;
+      display: flex; align-items: center; gap: 9px;
+      cursor: pointer; text-align: start;
+    }
+    .admin-nav-btn.active { background: var(--bento-mint); color: #151719; }
+    .admin-main { padding: 26px; display: flex; flex-direction: column; gap: 18px; background: var(--bg); }
+    .admin-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .admin-table th, .admin-table td { padding: 11px 8px; text-align: start; border-bottom: 1px solid var(--border); }
+    .admin-table th { color: var(--on-surface-muted); font-size: 12px; }
+
+    .share-preview {
+      border-radius: 26px; padding: 22px;
+      background: var(--bento-coral); color: #151719;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .share-preview.is-story { aspect-ratio: 9 / 12; justify-content: space-between; }
+
+    @media (max-width: 820px) {
+      .admin-frame { grid-template-columns: 1fr; }
+      .admin-side { flex-direction: row; overflow-x: auto; }
+      .admin-nav-btn { white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== Prototype Control Bar ==================== -->
+  <header class="proto-bar">
+    <div class="proto-bar-inner">
+      <div class="proto-brand">
+        <div class="proto-mark">ت</div>
+        <strong>تایپیست</strong>
+        <span id="screenCode" class="screen-pill">S-02</span>
+      </div>
+
+      <div class="proto-controls">
+        <div class="ctrl-group">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <select id="roleSelect" class="ctrl-select" aria-label="تغییر نقش کاربر">
+            <option value="guest-free">مهمان رایگان</option>
+            <option value="registered-free">ثبت‌نام‌شده رایگان</option>
+            <option value="guest-pro">مهمان پرو</option>
+            <option value="registered-pro">ثبت‌نام‌شده پرو</option>
+            <option value="editor">مدیر محتوا (A-01)</option>
+            <option value="admin">ادمین سیستم (A-02)</option>
+          </select>
+        </div>
+
+        <button id="emptyToggle" class="ctrl-btn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="4"></rect><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+          <span>حالت خالی</span>
+        </button>
+
+        <button id="themeToggle" class="ctrl-btn" type="button">
+          <svg id="themeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span id="themeLabel">آبسیدین</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage" class="stage"></main>
+  <div id="snackbarRoot"></div>
+
+  <script>
+    /* ==================== Crisp Unified SVG Icon Library (Zero Emojis!) ==================== */
+    const I = {
+      home: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path></svg>`,
+      kb: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"></path></svg>`,
+      chart: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>`,
+      sliders: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line><circle cx="9" cy="7" r="2" fill="currentColor"></circle><circle cx="15" cy="12" r="2" fill="currentColor"></circle><circle cx="10" cy="17" r="2" fill="currentColor"></circle></svg>`,
+      arrowUL: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="17" x2="7" y2="7"></line><polyline points="7 16 7 7 16 7"></polyline></svg>`,
+      back: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>`,
+      x: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`,
+      flame: `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.7 3.8 4.5 5.4 5.5 9.2a5.8 5.8 0 1 1-11.4 1.3c0-2.1 1.1-3.9 2.3-5.1.1 1.5.9 2.6 2 3.1C10.1 7.6 11.4 4.8 12 2z"/></svg>`,
+      crown: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="m2 17 3-10 4.5 4L12 5l2.5 6L19 7l3 10z"></path><line x1="4" y1="20" x2="20" y2="20"></line></svg>`,
+      lock: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="3"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>`,
+      cloud: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>`,
+      shield: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>`,
+      share: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"></line></svg>`,
+      alert: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`,
+      chat: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 1 1 21 11.5z"></path></svg>`,
+      briefcase: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`,
+      bag: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 7h12l1 13H5z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>`,
+      feather: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line></svg>`,
+      sparkle: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"></path></svg>`,
+      play: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`,
+      moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`,
+      sun: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"></line><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>`,
+      bell: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg>`,
+      vibrate: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="7" y="4" width="10" height="16" rx="2"></rect><path d="M3 8v8M21 8v8"></path></svg>`,
+      vol: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>`,
+      type: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>`,
+      download: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>`,
+      upload: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>`,
+      trash: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>`,
+      trophy: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9H4a2 2 0 0 1 0-4h2M18 9h2a2 2 0 0 0 0-4h-2"></path><path d="M6 4h12v5a6 6 0 0 1-12 0z"></path><path d="M12 15v4M8 20h8"></path></svg>`,
+      check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
+      bulb: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"></path></svg>`,
+      backspace: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>`,
+      enter: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 10 4 15 9 20"></polyline><path d="M20 4v7a4 4 0 0 1-4 4H4"></path></svg>`,
+      fileCheck: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path></svg>`,
+      flag: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>`,
+      card: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="3"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>`,
+    };
+
+    /* Minimal Editorial Onboarding Illustration */
+    const HERO_ILLUS = `
+      <svg width="210" height="140" viewBox="0 0 210 140" fill="none" aria-hidden="true">
+        <rect x="20" y="34" width="170" height="84" rx="22" fill="#151719"/>
+        <rect x="34" y="48" width="32" height="24" rx="8" fill="#F66F58"/>
+        <rect x="72" y="48" width="32" height="24" rx="8" fill="#F6CA54"/>
+        <rect x="110" y="48" width="32" height="24" rx="8" fill="#C6EAE2"/>
+        <rect x="148" y="48" width="28" height="24" rx="8" fill="#7784F8"/>
+        <rect x="34" y="80" width="24" height="22" rx="7" fill="#2A2E31"/>
+        <rect x="64" y="80" width="82" height="22" rx="7" fill="#F5F8F6"/>
+        <rect x="152" y="80" width="24" height="22" rx="7" fill="#2A2E31"/>
+        <text x="50" y="65" text-anchor="middle" fill="#151719" font-size="14" font-weight="900" font-family="Vazirmatn">ت</text>
+        <text x="88" y="65" text-anchor="middle" fill="#151719" font-size="14" font-weight="900" font-family="Vazirmatn">پ</text>
+        <text x="126" y="65" text-anchor="middle" fill="#151719" font-size="14" font-weight="900" font-family="Vazirmatn">ق</text>
+        <text x="162" y="65" text-anchor="middle" fill="#151719" font-size="14" font-weight="900" font-family="Vazirmatn">گ</text>
+        <circle cx="38" cy="19" r="9" fill="#F6CA54"/>
+        <circle cx="174" cy="22" r="7" fill="#F66F58"/>
+        <circle cx="105" cy="14" r="5" fill="#7784F8"/>
+        <rect x="130" y="13" width="16" height="10" rx="5" fill="#C6EAE2"/>
+      </svg>
+    `;
+
+    /* ==================== State & Data ==================== */
+    const ROLE_META = {
+      'guest-free':      { label: 'مهمان رایگان', badgeClass: 'role-guest', isPro: false, isReg: false, isStaff: false },
+      'registered-free': { label: 'ثبت‌نام رایگان', badgeClass: 'role-registered', isPro: false, isReg: true, isStaff: false },
+      'guest-pro':       { label: 'مهمان پرو', badgeClass: 'role-pro', isPro: true, isReg: false, isStaff: false },
+      'registered-pro':  { label: 'ثبت‌نام پرو', badgeClass: 'role-pro', isPro: true, isReg: true, isStaff: false },
+      'editor':          { label: 'مدیر محتوا', badgeClass: 'role-editor', isPro: false, isReg: true, isStaff: true },
+      'admin':           { label: 'ادمین سیستم', badgeClass: 'role-admin', isPro: false, isReg: true, isStaff: true },
+    };
+
+    const TEXT_PACKS = [
+      { id: 'chat', title: 'محاوره و چت روزمره', desc: 'جملات واقعی تلگرام و واتساپ · بدون نیم‌فاصله', pro: false, icon: 'chat', bg: 'var(--bento-coral)', fg: '#151719', texts: ['قرار شد فردا صبح قبل از جلسه یک پیام کوتاه بفرستم تا همه چیز دقیق هماهنگ شود و دیگر هیچ غلطی باقی نماند.', 'اگر وقت کردی همین امروز فایل را نگاه کن و نظرت را بگو تا امشب نسخه نهایی را آماده کنم.'] },
+      { id: 'work-basic', title: 'کاری و هماهنگی پایه', desc: 'پیام‌های کوتاه اداری، قرارها و گزارش ساده', pro: false, icon: 'briefcase', bg: '#151719', fg: '#F4F7F5', texts: ['سلام وقتتون بخیر گزارش این هفته آماده شده و تا یک ساعت دیگر برای شما ارسال خواهد شد.'] },
+      { id: 'admin-sales', title: 'ادمین فروش و پشتیبانی', desc: 'پاسخ سریع دایرکت، قیمت، ارسال و پیگیری سفارش', pro: true, icon: 'bag', bg: 'var(--bento-marigold)', fg: '#151719', texts: ['سلام دوست عزیز موجودی این رنگ تمام شده ولی مدل مشابه با ارسال فوری فردا آماده ثبت سفارش است.'] },
+      { id: 'formal', title: 'ادبی و رسمی', desc: 'تقویت دقت و ریتم روی جملات بلندتر', pro: true, icon: 'feather', bg: 'var(--bento-mint)', fg: '#151719', texts: ['تمرین آرام و منظم در طول زمان بسیار موثرتر از عجله لحظه ای برای افزایش سرعت نوشتن است.'] },
+      { id: 'tricky', title: 'کلمات دشوار و پرغلط', desc: 'تمرکز روی پ، چ، ژ، گ، ق، ف، ض، ص', pro: true, icon: 'sparkle', bg: 'var(--bento-periwinkle)', fg: '#151719', texts: ['پژوهش دقیق درباره چگونگی قرار گرفتن کلیدها باعث کاهش خطای تایپی در پیامهای طولانی میشود.'] },
+    ];
+
+    const ADAPTIVE_WORDS = ['قرار','قبل','گفت','گوشی','پیام','چند','قلم','فقط','پنج','کوتاه','گزارش','پاسخ','قبول','چاپ','دقیق','قصد','گرم','پیشنهاد','فردا','مقصد','گروه','پیگیری'];
+
+    const SAMPLE_HISTORY = [
+      { id: 'h1', date: '۱۴۰۵/۱۰/۰۹', mode: 'جلسه ۳ دقیقه‌ای', wpm: 29, acc: 94.2, bs: 4, errKeys: ['ق','گ','پ'] },
+      { id: 'h2', date: '۱۴۰۵/۱۰/۰۸', mode: 'تست آزاد ۶۰ ثانیه', wpm: 28, acc: 93.4, bs: 5, errKeys: ['ق','ف','چ'] },
+      { id: 'h3', date: '۱۴۰۵/۱۰/۰۷', mode: 'جلسه ۳ دقیقه‌ای', wpm: 26, acc: 92.8, bs: 7, errKeys: ['گ','ق','ض'] },
+      { id: 'h4', date: '۱۴۰۵/۱۰/۰۶', mode: 'تست آزاد ۳۰ ثانیه', wpm: 25, acc: 91.9, bs: 6, errKeys: ['پ','ت','ق'] },
+      { id: 'h5', date: '۱۴۰۵/۱۰/۰۴', mode: 'جلسه ۳ دقیقه‌ای', wpm: 24, acc: 91.2, bs: 8, errKeys: ['گ','ک','ق'] },
+      { id: 'h6', date: '۱۴۰۵/۰۹/۲۷', mode: 'تست آزاد ۶۰ ثانیه', wpm: 22, acc: 90.8, bs: 10, errKeys: ['ق','پ','ژ'] },
+      { id: 'h7', date: '۱۴۰۵/۰۹/۲۰', mode: 'تست پایه (Baseline)', wpm: 20, acc: 90.0, bs: 12, errKeys: ['ق','گ','پ'] },
+    ];
+
+    const BAR_DAYS = [
+      { lbl: 'ش', val: 89.4, wpm: 22, h: 48 },
+      { lbl: 'ی', val: 91.2, wpm: 24, h: 62 },
+      { lbl: 'د', val: 94.2, wpm: 29, h: 94 },
+      { lbl: 'س', val: 92.8, wpm: 26, h: 78 },
+      { lbl: 'چ', val: 92.1, wpm: 25, h: 68 },
+      { lbl: 'پ', val: 91.5, wpm: 24, h: 58 },
+      { lbl: 'ج', val: 90.8, wpm: 23, h: 52 },
+    ];
+
+    const WEAK_KEYS_MOCK = [
+      { glyph: 'ق', rate: 18 },
+      { glyph: 'گ', rate: 13 },
+      { glyph: 'پ', rate: 9 },
+    ];
+
+    const HEATMAP_KEYS = [
+      ['ض',11,'mid'],['ص',7,'low'],['ث',3,'low'],['ق',18,'high'],['ف',10,'mid'],['غ',8,'low'],['ع',4,'low'],
+      ['ش',5,'low'],['س',4,'low'],['ی',2,'low'],['ب',6,'low'],['ل',2,'low'],['ا',1,'low'],['ت',5,'low'],
+      ['پ',9,'mid'],['چ',12,'mid'],['ج',5,'low'],['گ',13,'high'],['ک',7,'low'],['ژ',15,'high'],['م',2,'low'],
+    ];
+
+    const state = {
+      role: 'guest-free',
+      isDark: false,
+      emptyMode: false,
+      screen: 'S-02',
+      modal: null,
+      tipIndex: 0,
+      email: 'amir@example.com',
+      emailInput: '',
+      otpStep: 'email',
+      otpInput: '',
+      otpErr: '',
+      dailyDone: false,
+      streak: 4,
+      baseline: { wpm: 20, acc: 90.0 },
+      history: JSON.parse(JSON.stringify(SAMPLE_HISTORY)),
+      progressRange: '7',
+      activeBarIdx: 2,
+      selectedDuration: 60,
+      selectedPackId: 'chat',
+      settings: { fontSize: 'md', haptic: true, sound: false, reminder: false, reminderTime: '21:00' },
+      shareRatio: 'chat',
+      lastSession: { wpm: 29, acc: 94.2, bs: 4, deltaAcc: 4.2, isNewPB: true, mode: 'جلسه ۳ دقیقه‌ای', errKeys: ['ق','گ','پ'], isEmpty: false },
+      reminderPromptShown: false,
+      typing: { active:false, mode:'daily', round:1, totalRounds:3, duration:45, remaining:45, target:'', typed:'', started:false, timerId:null, bsCount:0, errorHits:{}, latinStreak:0, englishWarn:false, autoTimer:null },
+      adminTab: 'stats',
+      editorDraft: 'قرار است فردا با تيم پشتیبانی تماس بگيرم و سفارش‌‌ها را بررسی کنم.',
+      editorLint: [],
+      editorSavedVer: 3,
+      featureFlags: { proEnabled: true, emailOtpEnabled: true, dailyLimitEnabled: true },
+      transactions: [
+        { id: 'BZ-88412', email: 'sara.admin@mail.com', amount: '۱۹۹,۰۰۰ ت', status: 'موفق' },
+        { id: 'BZ-88419', email: 'guest-device-91a', amount: '۱۹۹,۰۰۰ ت', status: 'نیاز به بررسی' },
+      ],
+    };
+
+    /* ==================== Helpers ==================== */
+    const normPersian = (s) => s.replace(/\u200C/g,'').replace(/ي|ى/g,'ی').replace(/ك/g,'ک').replace(/ة/g,'ه').replace(/[\u064B-\u065F\u0640]/g,'');
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    const fmtTime = (sec) => `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(Math.max(0,sec%60)).padStart(2,'0')}`;
+    const roleObj = () => ROLE_META[state.role];
+
+    let snackTimer = null;
+    function showSnack(msg) {
+      document.getElementById('snackbarRoot').innerHTML = `<div class="snackbar" role="status">${I.check}<span>${esc(msg)}</span></div>`;
+      clearTimeout(snackTimer);
+      snackTimer = setTimeout(() => { document.getElementById('snackbarRoot').innerHTML = ''; }, 3000);
+    }
+
+    function stopTimers() {
+      clearInterval(state.typing.timerId);
+      clearInterval(state.typing.autoTimer);
+      state.typing.timerId = null;
+      state.typing.autoTimer = null;
+    }
+
+    function updateBadge() {
+      const el = document.getElementById('screenCode');
+      el.textContent = state.role === 'editor' ? 'A-01' : state.role === 'admin' ? 'A-02' : (['S-08','S-09','S-10'].includes(state.modal) ? state.modal : state.screen);
+    }
+
+    /* ==================== Typing Logic ==================== */
+    function startSession(mode, opts = {}) {
+      stopTimers();
+      const role = roleObj();
+      if (mode === 'daily' && state.dailyDone && !role.isPro && state.featureFlags.dailyLimitEnabled && !state.emptyMode) {
+        state.modal = 'S-10';
+        showSnack('سقف جلسه تطبیقی امروز کامل شد — تست آزاد رایگان است.');
+        render();
+        return;
+      }
+      const pack = TEXT_PACKS.find(p => p.id === (opts.packId || state.selectedPackId)) || TEXT_PACKS[0];
+      if (pack.pro && !role.isPro && mode === 'free') {
+        state.modal = 'S-10'; render(); return;
+      }
+      const round = opts.round || 1;
+      let targetText = pack.texts[0];
+      let duration = opts.duration || (mode === 'baseline' ? 45 : mode === 'daily' ? (round === 1 ? 45 : 60) : state.selectedDuration);
+      if (mode === 'daily' && round === 2) targetText = ADAPTIVE_WORDS.slice(0,18).join(' ');
+      else if (mode === 'weak') { targetText = ADAPTIVE_WORDS.slice().reverse().slice(0,18).join(' '); duration = 60; }
+      else if (mode === 'baseline') targetText = TEXT_PACKS[0].texts[0];
+      else if (mode === 'daily' && round === 3) targetText = TEXT_PACKS[0].texts[1];
+
+      state.typing = { active:true, mode, round, totalRounds: mode === 'daily' ? 3 : 1, duration, remaining:duration, target:normPersian(targetText), typed:'', started:false, timerId:null, bsCount:0, errorHits:{}, latinStreak:0, englishWarn:false, autoTimer:null };
+      state.modal = null; state.screen = 'S-03'; render();
+      setTimeout(() => document.getElementById('typingInput')?.focus(), 60);
+    }
+
+    function finishSession() {
+      stopTimers();
+      const t = state.typing;
+      if (!t.typed.length) {
+        state.lastSession = { isEmpty:true, mode: t.mode === 'baseline' ? 'تست پایه' : 'تمرین' };
+        state.screen = 'S-04'; render(); return;
+      }
+      const elapsedMin = Math.max(1/60, (t.duration - t.remaining) / 60);
+      let ok = 0;
+      for (let i = 0; i < Math.min(t.typed.length, t.target.length); i++) if (t.typed[i] === t.target[i]) ok++;
+      const errs = Object.values(t.errorHits).reduce((a,b)=>a+b,0);
+      const wpm = Math.max(0, Math.round((ok/5)/elapsedMin));
+      const acc = Math.max(0, Math.min(100, Number((((t.typed.length - Math.min(t.typed.length, errs)) / t.typed.length) * 100).toFixed(1))));
+      const errKeys = Object.entries(t.errorHits).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>k);
+      const finalKeys = errKeys.length ? errKeys : ['ق','گ','پ'];
+
+      if (t.mode === 'daily' && t.round < 3) {
+        showSnack(`راند ${fa(t.round)} تمام شد — راند بعدی آماده است.`);
+        startSession('daily', { round: t.round + 1 }); return;
+      }
+
+      const modeLabel = t.mode === 'baseline' ? 'تست پایه (Baseline)' : t.mode === 'daily' ? 'جلسه ۳ دقیقه‌ای' : t.mode === 'weak' ? 'تمرین حروف چالشی' : `تست آزاد ${fa(t.duration)} ثانیه`;
+      const isBaseline = t.mode === 'baseline' || state.emptyMode;
+      const prevPB = state.history.length ? Math.max(...state.history.map(h=>h.wpm)) : 0;
+      if (isBaseline) state.baseline = { wpm, acc };
+      if (t.mode === 'daily') { state.dailyDone = true; state.streak = state.emptyMode ? 1 : state.streak + 1; }
+      state.emptyMode = false;
+      const deltaAcc = Number((acc - state.baseline.acc).toFixed(1));
+      state.history.unshift({ id:'h-'+Date.now(), date:'۱۴۰۵/۱۰/۰۹', mode:modeLabel, wpm, acc, bs:t.bsCount, errKeys:finalKeys });
+      state.lastSession = { wpm, acc, bs:t.bsCount, deltaAcc, isNewPB: !isBaseline && wpm > prevPB, isBaseline, mode:modeLabel, errKeys:finalKeys, isEmpty:false };
+      state.screen = 'S-04';
+      if (!state.reminderPromptShown && !state.settings.reminder) { state.reminderPromptShown = true; state.modal = 'reminder'; }
+      render();
+    }
+
+    function buildTypingHtml() {
+      const { target, typed } = state.typing;
+      let html = '', rType = null, rBuf = '';
+      const flush = () => {
+        if (!rBuf) return;
+        html += `<span class="${rType==='ok'?'ch-ok':rType==='err'?'ch-err':rType==='cur'?'ch-cur':'ch-next'}">${esc(rBuf)}</span>`;
+        rBuf = '';
+      };
+      for (let i = 0; i < target.length; i++) {
+        const tp = i < typed.length ? (typed[i] === target[i] ? 'ok' : 'err') : (i === typed.length ? 'cur' : 'next');
+        if (tp === 'cur' || tp === 'err') { flush(); rType = tp; rBuf = target[i]; flush(); rType = null; }
+        else { if (rType !== tp) { flush(); rType = tp; } rBuf += target[i]; }
+      }
+      flush(); return html;
+    }
+
+    function startClock() {
+      if (state.typing.timerId) return;
+      state.typing.timerId = setInterval(() => {
+        if (state.screen !== 'S-03' || state.modal === 'pause') return;
+        state.typing.remaining--;
+        const el = document.getElementById('liveTimer');
+        if (el) el.textContent = fmtTime(state.typing.remaining);
+        if (state.typing.remaining <= 0) finishSession();
+      }, 1000);
+    }
+
+    function updateTypingDom() {
+      const t = state.typing;
+      const d = document.getElementById('typingDisplay'); if (d) d.innerHTML = buildTypingHtml();
+      const p = document.getElementById('typingProgress'); if (p) p.style.width = `${Math.min(100, Math.round((t.typed.length / Math.max(1,t.target.length))*100))}%`;
+      const min = Math.max(1/60, (t.duration - t.remaining)/60);
+      let ok = 0; for (let i=0;i<Math.min(t.typed.length,t.target.length);i++) if (t.typed[i]===t.target[i]) ok++;
+      const errs = Object.values(t.errorHits).reduce((a,b)=>a+b,0);
+      const aEl = document.getElementById('liveAcc'); if (aEl) aEl.textContent = `${t.typed.length ? Math.max(0, Math.round(((t.typed.length - Math.min(t.typed.length, errs))/t.typed.length)*100)) : 100}%`;
+      const wEl = document.getElementById('liveWpm'); if (wEl) wEl.textContent = `${Math.round((ok/5)/min)}`;
+      const bEl = document.getElementById('liveBs'); if (bEl) bEl.textContent = `${t.bsCount}`;
+    }
+
+    function runDemoTyping() {
+      stopTimers();
+      state.typing.started = true; startClock();
+      let idx = state.typing.typed.length;
+      state.typing.autoTimer = setInterval(() => {
+        if (state.screen !== 'S-03' || state.modal === 'pause') return;
+        if (idx >= state.typing.target.length) { finishSession(); return; }
+        if (idx === 14 && !state.typing.errorHits[state.typing.target[idx]]) { state.typing.errorHits[state.typing.target[idx]] = 1; state.typing.bsCount++; }
+        state.typing.typed += state.typing.target[idx++];
+        const inp = document.getElementById('typingInput'); if (inp) inp.value = state.typing.typed;
+        updateTypingDom();
+      }, 90);
+    }
+
+    /* ==================== Mobile Screen Renderers ==================== */
+    function renderS01() {
+      return `
+        <div class="screen" style="justify-content:space-between;padding-top:22px;">
+          <div class="stack" style="align-items:center;text-align:center;gap:14px;">
+            <div class="bento bento-mint" style="width:100%;display:grid;place-items:center;padding:24px 12px;">
+              ${HERO_ILLUS}
+            </div>
+            <div>
+              <span class="ink-pill" style="margin-bottom:8px;">بدون نیم‌فاصله · روی کیبورد خودت</span>
+              <h1 style="margin:0;font-size:1.75rem;font-weight:900;letter-spacing:-0.02em;">تایپیست</h1>
+              <p class="subtitle" style="font-size:13.5px;margin-top:6px;line-height:1.75;">
+                روزی ۳ دقیقه تمرین آرام روی گوشی؛<br/>اول دقتت بالا می‌رود، بعد سرعتت.
+              </p>
+            </div>
+          </div>
+
+          <div class="stack" style="gap:10px;">
+            <div class="card" style="padding:12px 14px;">
+              <div class="row" style="gap:10px;">
+                <div class="icon-tile is-mint">${I.shield}</div>
+                <p style="margin:0;font-size:12px;color:var(--on-surface-muted);line-height:1.6;">کیبورد جایگزین نیست؛ هیچ دسترسی به پیام‌ها و رمزهایت ندارد و ۱۰۰٪ آفلاین است.</p>
+              </div>
+            </div>
+            <button class="btn btn-obsidian btn-block" onclick="startSession('baseline')">${I.play}<span>شروع تست پایه (۴۵ ثانیه)</span></button>
+            <div class="row-between">
+              <button class="btn btn-ghost btn-sm" onclick="state.tipIndex=0;state.modal='S-08';render();">${I.bulb} نکات کیبورد</button>
+              <button class="btn btn-ghost btn-sm" style="color:var(--on-surface-muted);" onclick="state.screen='S-02';render();">بعداً</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderS02() {
+      const role = roleObj();
+      const done = state.dailyDone && !state.emptyMode;
+      const days = [
+        { l:'ش', v: state.emptyMode ? '–' : '89%', dim: state.emptyMode },
+        { l:'ی', v: state.emptyMode ? '–' : '91%', dim: state.emptyMode },
+        { l:'د', v: state.emptyMode ? '–' : '94%', active: !state.emptyMode },
+        { l:'س', v: state.emptyMode ? '–' : '92%', dim: state.emptyMode },
+        { l:'چ', v: done ? '✓' : '–', dim: !done },
+        { l:'پ', v: '–', dim: true },
+        { l:'ج', v: '–', dim: true },
+      ];
+
+      return `
+        <div class="screen">
+          <div class="app-header">
+            <div>
+              <h1 class="app-title">سلام، آماده تمرینی؟</h1>
+              <p class="subtitle">کیبورد خود گوشی · بدون نیم‌فاصله</p>
+            </div>
+            <div class="row" style="gap:6px;">
+              ${role.isReg ? `<span class="badge badge-info" title="همگام ابری">${I.cloud}</span>` : ''}
+              <span class="badge ${role.badgeClass}">${role.isPro ? I.crown + ' پرو' : role.label}</span>
+            </div>
+          </div>
+
+          <section class="bento bento-periwinkle stack" style="gap:15px;">
+            <div class="row-between" style="align-items:flex-start;">
+              <div>
+                <span class="ink-pill" style="margin-bottom:9px;">${I.flame} استریک ${state.emptyMode ? '۰' : fa(state.streak)} روز · ${done ? '۱/۱ کامل' : '۰/۱ امروز'}</span>
+                <h2 style="margin:0;font-size:1.38rem;font-weight:900;line-height:1.2;">${done ? 'تمرین امروز تمام شد' : 'تمرین ۳ دقیقه‌ای'}</h2>
+                <p class="muted-ink" style="margin:4px 0 0;">${done ? 'همین ثبات کوتاه کار خودش را می‌کند.' : '۳ راند کوتاه روی حروف چالشی تو'}</p>
+              </div>
+              <button class="circle-btn" onclick="startSession('daily')" aria-label="شروع تمرین">${I.arrowUL}</button>
+            </div>
+
+            <div class="day-pills tabular-nums">
+              ${days.map(d => `<div class="day-col"><small>${d.l}</small><div class="day-circle ${d.active?'active':''} ${d.dim?'dim':''}">${d.v}</div></div>`).join('')}
+            </div>
+
+            <button class="btn btn-block" style="background:#151719;color:#fff;" onclick="startSession('daily')">
+              ${done ? (role.isPro ? `${I.play} تمرین تطبیقی بعدی` : `${I.lock} تمرین تطبیقی بعدی (پرو)`) : `${I.play} شروع تمرین امروز`}
+            </button>
+          </section>
+
+          ${!state.emptyMode ? `
+            <section class="bento bento-marigold stack" style="gap:12px;">
+              <div class="row-between">
+                <div>
+                  <strong style="font-size:15px;font-weight:900;display:block;">۳ حرف چالشی تو</strong>
+                  <span class="muted-ink">بیشترین خطا در تمرین‌های اخیر</span>
+                </div>
+                <button class="circle-btn is-dark" onclick="startSession('weak')" aria-label="تمرین حروف چالشی">${I.arrowUL}</button>
+              </div>
+              <div class="row wrap">
+                ${WEAK_KEYS_MOCK.map(k => `
+                  <div class="key-pill"><span class="key-glyph">${k.glyph}</span><span class="tabular-nums">${fa(k.rate)}٪</span></div>
+                `).join('')}
+              </div>
+            </section>
+          ` : `
+            <div class="empty-box">
+              <div class="empty-icon">${I.chart}</div>
+              <strong style="font-size:14px;">در حال شناخت تایپ تو</strong>
+              <p class="subtitle" style="margin:0;">تست پایه ۴۵ ثانیه‌ای را بزن تا حروف چالشی‌ات پیدا شوند.</p>
+              <button class="btn btn-obsidian btn-sm" onclick="startSession('baseline')">شروع تست پایه</button>
+            </div>
+          `}
+
+          <div class="quick-grid">
+            <button class="quick-card" onclick="state.screen='S-06';render();">
+              <div class="icon-tile is-coral">${I.kb}</div>
+              <div><strong>بسته‌های متن</strong><span class="sub" style="display:block;">تست آزاد و تخصصی</span></div>
+            </button>
+            <button class="quick-card" onclick="state.tipIndex=0;state.modal='S-08';render();">
+              <div class="icon-tile is-mint">${I.bulb}</div>
+              <div><strong>نکات کیبورد</strong><span class="sub" style="display:block;">۳ کارت کوتاه و عملی</span></div>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderS03() {
+      const t = state.typing;
+      const title = t.mode === 'baseline' ? 'تست پایه' : t.mode === 'daily' ? `راند ${fa(t.round)} از ${fa(t.totalRounds)}` : t.mode === 'weak' ? 'تمرین حروف ضعیف' : `تست آزاد · ${fa(t.duration)}ث`;
+      const pct = Math.min(100, Math.round((t.typed.length / Math.max(1,t.target.length))*100));
+      const min = Math.max(1/60, (t.duration - t.remaining)/60);
+      let ok = 0; for (let i=0;i<Math.min(t.typed.length,t.target.length);i++) if (t.typed[i]===t.target[i]) ok++;
+      const errs = Object.values(t.errorHits).reduce((a,b)=>a+b,0);
+      const liveWpm = t.started ? Math.round((ok/5)/min) : 0;
+      const liveAcc = t.typed.length ? Math.max(0, Math.round(((t.typed.length - Math.min(t.typed.length, errs))/t.typed.length)*100)) : 100;
+
+      return `
+        <div class="screen typing-wrap">
+          <div class="stack" style="gap:10px;">
+            <div class="row-between">
+              <button class="circle-btn is-surface" onclick="stopTimers();state.modal='pause';render();" aria-label="توقف">${I.back}</button>
+              <strong style="font-size:13.5px;font-weight:800;">${title}</strong>
+              <span class="ink-pill tabular-nums ltr-isolate" id="liveTimer">${fmtTime(t.remaining)}</span>
+            </div>
+            <div class="progress-bar"><span id="typingProgress" style="width:${pct}%;"></span></div>
+          </div>
+
+          ${t.englishWarn ? `<div class="lang-chip">${I.alert}<span>کیبورد را روی فارسی بگذارید</span></div>` : ''}
+
+          <div class="typing-box focused sz-${state.settings.fontSize}" onclick="document.getElementById('typingInput').focus()">
+            <div id="typingDisplay">${buildTypingHtml()}</div>
+            <textarea id="typingInput" class="typing-input-hidden" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="محل تایپ فارسی"></textarea>
+          </div>
+
+          <div class="live-metrics">
+            <div class="live-metric"><small>دقت</small><strong id="liveAcc" class="tabular-nums ltr-isolate">${liveAcc}%</strong></div>
+            <div class="live-metric"><small>سرعت</small><strong id="liveWpm" class="tabular-nums ltr-isolate">${liveWpm}</strong></div>
+            <div class="live-metric"><small>Backspace</small><strong id="liveBs" class="tabular-nums ltr-isolate">${t.bsCount}</strong></div>
+          </div>
+
+          <div class="row" style="gap:8px;">
+            <button class="btn btn-mint btn-sm" style="flex:1;" onclick="runDemoTyping()">${I.play} شبیه‌سازی تایپ دمو</button>
+            <button class="btn btn-surface btn-sm" onclick="finishSession()">پایان</button>
+          </div>
+
+          <div class="sim-kb" aria-hidden="true">
+            <div class="sim-kb-row">${'ضصثقفغعهخحجچ'.split('').map(k=>`<span class="sim-key">${k}</span>`).join('')}</div>
+            <div class="sim-kb-row">${'شسیبلاتنمکگ'.split('').map(k=>`<span class="sim-key">${k}</span>`).join('')}</div>
+            <div class="sim-kb-row"><span class="sim-key" style="flex:1.4;">پ</span>${'ظطزرذدئو'.split('').map(k=>`<span class="sim-key">${k}</span>`).join('')}<span class="sim-key" style="flex:1.6;">${I.backspace}</span></div>
+            <div class="sim-kb-row"><span class="sim-key" style="flex:1.5;">فارسی</span><span class="sim-key" style="flex:5;">فاصله</span><span class="sim-key" style="flex:1.6;">${I.enter}</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderS04() {
+      const s = state.lastSession;
+      if (s.isEmpty) {
+        return `<div class="screen" style="justify-content:center;"><div class="empty-box"><div class="empty-icon">${I.alert}</div><h2 style="margin:0;font-size:1.1rem;">متنی تایپ نشد</h2><p class="subtitle">رکوردی ثبت نشد. هر وقت آماده بودی دوباره شروع کن.</p><button class="btn btn-obsidian" onclick="startSession('baseline')">شروع دوباره</button><button class="btn btn-ghost btn-sm" onclick="state.screen='S-02';render();">بازگشت</button></div></div>`;
+      }
+      return `
+        <div class="screen">
+          <div class="app-header">
+            <div>
+              <h1 class="app-title">${s.isBaseline ? 'خط مبنا ثبت شد' : 'خلاصه جلسه'}</h1>
+              <p class="subtitle">${s.mode}</p>
+            </div>
+            ${s.isNewPB ? `<span class="badge role-pro">${I.trophy} رکورد جدید</span>` : ''}
+          </div>
+
+          <section class="bento bento-coral stack" style="gap:14px;">
+            <div class="row-between">
+              <span style="font-size:12.5px;font-weight:800;">دقت (اولویت اول)</span>
+              <span class="ink-pill tabular-nums ltr-isolate">${s.isBaseline ? 'Baseline' : (s.deltaAcc >= 0 ? '+' : '') + s.deltaAcc + '%'}</span>
+            </div>
+            <div class="row-between" style="align-items:flex-end;">
+              <div class="tabular-nums ltr-isolate" style="font-size:2.7rem;font-weight:900;line-height:1;">${s.acc}%</div>
+              <div style="text-align:left;">
+                <span class="muted-ink" style="display:block;">سرعت خالص</span>
+                <div class="tabular-nums ltr-isolate" style="font-size:1.5rem;font-weight:900;">${s.wpm} WPM</div>
+              </div>
+            </div>
+            <div class="row-between" style="border-top:1.5px solid rgba(21,23,25,0.16);padding-top:10px;font-size:12px;font-weight:700;">
+              <span>${s.isBaseline ? 'مبنای مقایسه تمرین‌های بعدی' : (s.deltaAcc >= 0 ? `${fa(s.deltaAcc)}٪ دقیق‌تر از شروع کار` : 'کمی آرام‌تر، دقت بالاتر می‌رود')}</span>
+              <span class="ink-pill tabular-nums ltr-isolate">BS: ${s.bs}</span>
+            </div>
+          </section>
+
+          <section class="bento bento-marigold stack" style="gap:10px;">
+            <div class="row-between">
+              <strong style="font-size:14.5px;font-weight:900;">بیشترین خطا در این جلسه</strong>
+              <button class="circle-btn is-dark" onclick="startSession('weak')" aria-label="تمرین مجدد">${I.arrowUL}</button>
+            </div>
+            <div class="row wrap">
+              ${s.errKeys.map(k => `<div class="key-pill"><span class="key-glyph">${k}</span></div>`).join('')}
+            </div>
+          </section>
+
+          <div class="row" style="gap:9px;margin-top:auto;">
+            <button class="btn btn-surface" style="flex:1;" onclick="state.modal='share';render();">${I.share} اشتراک رکورد</button>
+            <button class="btn btn-obsidian" style="flex:1;" onclick="state.screen='S-02';render();">پایان</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderS05() {
+      const role = roleObj();
+      if (state.emptyMode || !state.history.length) {
+        return `<div class="screen"><h1 class="app-title">روند پیشرفت</h1><div class="empty-box" style="padding:36px 18px;"><div class="empty-icon">${I.chart}</div><h2 style="margin:0;font-size:1.05rem;">هنوز روندی ثبت نشده</h2><p class="subtitle" style="margin:0;">اولین تمرین ۴۵ ثانیه‌ای را بزن تا نمودار دقت و سرعتت رسم شود.</p><button class="btn btn-obsidian" onclick="startSession('baseline')">شروع تست پایه</button></div></div>`;
+      }
+      const can30 = role.isReg || role.isPro;
+      const canAll = role.isPro;
+      const latest = state.history[0];
+      const pb = Math.max(...state.history.map(h=>h.wpm));
+      const deltaAcc = (latest.acc - state.baseline.acc).toFixed(1);
+      const actDay = BAR_DAYS[state.activeBarIdx] || BAR_DAYS[2];
+      const filtered = state.progressRange === '7' ? state.history.slice(0,5) : state.history;
+
+      return `
+        <div class="screen">
+          <div class="app-header">
+            <h1 class="app-title">روند پیشرفت</h1>
+            <span class="badge ${role.badgeClass}">${role.isPro ? I.crown + ' ' : ''}${role.label}</span>
+          </div>
+
+          <section class="bento bento-coral stack" style="gap:10px;">
+            <div class="row-between">
+              <span style="font-size:12px;font-weight:800;">روند دقت (روی میله بزن)</span>
+              <span class="ink-pill tabular-nums ltr-isolate">${deltaAcc>=0?'+':''}${deltaAcc}%</span>
+            </div>
+            <div class="row-between" style="align-items:flex-end;">
+              <div class="tabular-nums ltr-isolate" style="font-size:2.4rem;font-weight:900;line-height:1;">${actDay.val}%</div>
+              <div style="text-align:left;">
+                <span class="muted-ink" style="display:block;">سرعت روز / رکورد</span>
+                <div class="tabular-nums ltr-isolate" style="font-size:1.15rem;font-weight:900;">${actDay.wpm} <span style="opacity:.7;">/ PB ${pb}</span></div>
+              </div>
+            </div>
+            <div class="coral-bars">
+              ${BAR_DAYS.map((d,i) => `
+                <button class="cb-col ${i===state.activeBarIdx?'active':''}" onclick="state.activeBarIdx=${i};render();" aria-label="روز ${d.lbl}">
+                  ${i===state.activeBarIdx ? `<span class="cb-tip tabular-nums ltr-isolate">${d.val}%</span>` : ''}
+                  <div class="cb-pill" style="height:${d.h}%;"></div>
+                  <span class="cb-lbl">${d.lbl}</span>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <div class="joined-pills">
+            <button class="jp-btn ${state.progressRange==='7'?'active':''}" onclick="state.progressRange='7';render();">۷ روز</button>
+            <button class="jp-btn ${state.progressRange==='30'?'active':''}" onclick="if(${can30}){state.progressRange='30';render();}else{state.otpStep='email';state.modal='S-09';render();}">۳۰ روز ${can30?'':I.cloud}</button>
+            <button class="jp-btn ${state.progressRange==='all'?'active':''}" onclick="if(${canAll}){state.progressRange='all';render();}else{state.modal='S-10';render();}">همه ${canAll?'':I.lock}</button>
+          </div>
+
+          ${!role.isReg ? `
+            <div class="bento bento-mint row-between">
+              <div style="flex:1;">
+                <strong style="font-size:13.5px;font-weight:900;display:block;">بکاپ ابری رایگان</strong>
+                <span class="muted-ink">تاریخچه ۳۰ روزه با یک ایمیل</span>
+              </div>
+              <button class="circle-btn is-dark" onclick="state.otpStep='email';state.modal='S-09';render();" aria-label="بکاپ ابری">${I.arrowUL}</button>
+            </div>
+          ` : ''}
+
+          <div class="card stack" style="gap:10px;">
+            <div class="row-between">
+              <strong style="font-size:13.5px;font-weight:800;">هیت‌مپ خطاهای کیبورد</strong>
+              <span class="badge role-pro">${role.isPro ? I.crown + ' فعال' : I.lock + ' پرو'}</span>
+            </div>
+            <div class="locked-overlay">
+              <div class="hm-grid ${role.isPro ? '' : 'locked-blur'}">
+                ${HEATMAP_KEYS.map(([g,r,lv]) => `<div class="hm-key hm-${lv}">${g}<small class="tabular-nums">${fa(r)}٪</small></div>`).join('')}
+              </div>
+              ${!role.isPro ? `<div class="locked-cta"><button class="btn btn-obsidian btn-sm" onclick="state.modal='S-10';render();">${I.crown} باز کردن با خرید یک‌باره</button></div>` : ''}
+            </div>
+          </div>
+
+          <div class="card stack" style="gap:4px;">
+            <strong style="font-size:13.5px;font-weight:800;margin-bottom:4px;">تاریخچه جلسات</strong>
+            ${filtered.map(h => `
+              <div class="list-row">
+                <div><strong>${h.mode}</strong><small class="tabular-nums">${h.date} · Backspace: ${fa(h.bs)}</small></div>
+                <div style="text-align:left;" class="tabular-nums ltr-isolate">
+                  <strong style="color:var(--success);">${h.acc}%</strong>
+                  <small>${h.wpm} WPM</small>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderS06() {
+      const role = roleObj();
+      return `
+        <div class="screen">
+          <div class="app-header">
+            <div>
+              <h1 class="app-title">بسته‌های متن</h1>
+              <p class="subtitle">تست آزاد همیشه برای همه رایگان است</p>
+            </div>
+          </div>
+
+          <div class="joined-pills is-2">
+            <button class="jp-btn ${state.selectedDuration===30?'active':''}" onclick="state.selectedDuration=30;render();">تست ۳۰ ثانیه</button>
+            <button class="jp-btn ${state.selectedDuration===60?'active':''}" onclick="state.selectedDuration=60;render();">تست ۶۰ ثانیه</button>
+          </div>
+
+          <div class="pack-deck">
+            ${TEXT_PACKS.map(p => {
+              const locked = p.pro && !role.isPro;
+              const darkCard = p.fg !== '#151719';
+              return `
+                <button class="pack-card" style="background:${p.bg};color:${p.fg};" onclick="if(${locked}){state.modal='S-10';render();}else{state.selectedPackId='${p.id}';startSession('free',{packId:'${p.id}'});}">
+                  <div class="row" style="gap:11px;min-width:0;">
+                    <div class="pack-icon" style="background:${darkCard?'rgba(255,255,255,0.14)':'rgba(21,23,25,0.10)'};color:${p.fg};">${I[p.icon]}</div>
+                    <div style="min-width:0;">
+                      <div class="row" style="gap:6px;margin-bottom:3px;flex-wrap:wrap;">
+                        <strong style="font-size:1rem;font-weight:900;">${p.title}</strong>
+                        ${p.pro ? `<span class="ink-pill" style="background:${darkCard?'#F6CA54':'#151719'};color:${darkCard?'#151719':'#fff'};">${role.isPro?I.crown:I.lock} پرو</span>` : `<span class="ink-pill ${darkCard?'':'is-soft'}" style="${darkCard?'background:#C6EAE2;color:#151719;':''}">رایگان</span>`}
+                      </div>
+                      <span style="font-size:11.5px;opacity:.8;font-weight:500;">${p.desc}</span>
+                    </div>
+                  </div>
+                  <span class="circle-btn ${darkCard?'':'is-dark'}" aria-hidden="true">${I.arrowUL}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderS07() {
+      const role = roleObj();
+      return `
+        <div class="screen">
+          <div class="app-header">
+            <h1 class="app-title">تنظیمات</h1>
+            <span class="badge ${role.badgeClass}">${role.isPro ? I.crown + ' ' : ''}${role.label}</span>
+          </div>
+
+          <section class="bento bento-mint stack" style="gap:10px;">
+            ${role.isReg ? `
+              <div class="row-between">
+                <div class="row" style="gap:10px;">
+                  <div class="icon-tile is-dark">${I.cloud}</div>
+                  <div><strong style="font-size:13.5px;font-weight:900;display:block;">${state.email}</strong><span class="muted-ink">همگام‌سازی ابری فعال است</span></div>
+                </div>
+              </div>
+              <div class="row" style="gap:8px;">
+                <button class="btn btn-surface btn-sm" style="flex:1;" onclick="state.role=roleObj().isPro?'guest-pro':'guest-free';syncRoleDropdown();showSnack('از حساب ابری خارج شدی.');render();">خروج</button>
+                <button class="btn btn-danger btn-sm" style="flex:1;" onclick="state.modal='deleteConfirm';render();">حذف حساب</button>
+              </div>
+            ` : `
+              <div class="row-between">
+                <div class="row" style="gap:10px;">
+                  <div class="icon-tile is-dark">${I.cloud}</div>
+                  <div><strong style="font-size:13.5px;font-weight:900;display:block;">بکاپ ابری اختیاری</strong><span class="muted-ink">رایگان با ایمیل · تاریخچه ۳۰ روزه</span></div>
+                </div>
+                <button class="circle-btn is-dark" onclick="state.otpStep='email';state.modal='S-09';render();">${I.arrowUL}</button>
+              </div>
+            `}
+          </section>
+
+          <section class="bento bento-marigold row-between">
+            <div class="row" style="gap:10px;">
+              <div class="icon-tile is-dark">${I.crown}</div>
+              <div>
+                <strong style="font-size:14px;font-weight:900;display:block;">${role.isPro ? 'تایپیست پرو فعال است' : 'تایپیست پرو · ۱۹۹,۰۰۰ ت'}</strong>
+                <span class="muted-ink">${role.isPro ? 'مالکیت مادام‌العمر' : 'خرید یک‌باره بدون اشتراک'}</span>
+              </div>
+            </div>
+            <button class="circle-btn is-dark" onclick="state.modal='S-10';render();">${I.arrowUL}</button>
+          </section>
+
+          <div class="card">
+            <div class="list-row">
+              <div class="row" style="gap:10px;"><div class="icon-tile">${state.isDark?I.moon:I.sun}</div><div><strong>تم آبسیدین (تاریک)</strong><small>مناسب تمرین شبانه</small></div></div>
+              <label class="switch"><input type="checkbox" ${state.isDark?'checked':''} onchange="toggleTheme()"><span class="slider"></span></label>
+            </div>
+            <div class="list-row">
+              <div class="row" style="gap:10px;"><div class="icon-tile">${I.vibrate}</div><div><strong>لرزش ملایم</strong><small>بازخورد هنگام خطا</small></div></div>
+              <label class="switch"><input type="checkbox" ${state.settings.haptic?'checked':''} onchange="state.settings.haptic=this.checked;showSnack('ذخیره شد.');"><span class="slider"></span></label>
+            </div>
+            <div class="list-row">
+              <div class="row" style="gap:10px;"><div class="icon-tile">${I.vol}</div><div><strong>صدای کلیک</strong><small>پیش‌فرض خاموش</small></div></div>
+              <label class="switch"><input type="checkbox" ${state.settings.sound?'checked':''} onchange="state.settings.sound=this.checked;showSnack('ذخیره شد.');"><span class="slider"></span></label>
+            </div>
+            <div class="list-row">
+              <div class="row" style="gap:10px;"><div class="icon-tile">${I.bell}</div><div><strong>یادآور روزانه</strong><small>قطع خودکار پس از ۳ بی‌توجهی</small></div></div>
+              <label class="switch"><input type="checkbox" ${state.settings.reminder?'checked':''} onchange="state.settings.reminder=this.checked;showSnack(this.checked?'یادآور فعال شد.':'یادآور خاموش شد.');"><span class="slider"></span></label>
+            </div>
+            <div class="list-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+              <div class="row" style="gap:10px;"><div class="icon-tile">${I.type}</div><strong>اندازه متن تمرین</strong></div>
+              <div class="joined-pills">
+                <button class="jp-btn ${state.settings.fontSize==='sm'?'active':''}" onclick="state.settings.fontSize='sm';render();">کوچک</button>
+                <button class="jp-btn ${state.settings.fontSize==='md'?'active':''}" onclick="state.settings.fontSize='md';render();">متوسط</button>
+                <button class="jp-btn ${state.settings.fontSize==='lg'?'active':''}" onclick="state.settings.fontSize='lg';render();">درشت</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card stack" style="gap:9px;">
+            <strong style="font-size:13.5px;font-weight:800;">پشتیبان محلی JSON</strong>
+            <div class="row" style="gap:8px;">
+              <button class="btn btn-surface btn-sm" style="flex:1;" onclick="showSnack(state.emptyMode?'هنوز رکوردی ثبت نشده.':'فایل پشتیبان ذخیره شد.');">${I.download} خروجی</button>
+              <button class="btn btn-surface btn-sm" style="flex:1;" onclick="showSnack('فایل قابل خواندن نیست؛ داده‌ها محفوظ ماندند.');">${I.upload} تست خطا</button>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="state.modal='clearConfirm';render();">${I.trash} پاک‌کردن تاریخچه محلی</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==================== Modals ==================== */
+    function renderModal() {
+      const m = state.modal; if (!m) return '';
+      const role = roleObj();
+      if (m === 'S-08') {
+        const tips = [
+          { t:'این اپ کیبورد نیست و کاملاً امن است', p:'تایپیست فقط از کیبورد خود گوشی تو استفاده می‌کند؛ هیچ دسترسی به پیام‌ها یا رمزهایت نمی‌خواهد.' },
+          { t:'اگر Auto-correct مزاحم شد', p:'در تنظیمات زبان فارسی Gboard یا سامسونگ، تصحیح خودکار را موقتاً خاموش کن تا خطاهای واقعی‌ات را ببینی.' },
+          { t:'با دو شست، آرام و ریتم‌دار', p:'میانگین تایپ دو شستی حدود ۳۸ WPM است. اول غلط و Backspace را کم کن، سرعت خودبه‌خود می‌آید.' },
+        ];
+        const cur = tips[state.tipIndex];
+        return `<div class="sheet-backdrop" onclick="if(event.target===this){state.modal=null;render();}"><div class="sheet stack" style="gap:14px;"><div class="sheet-handle"></div><div class="row-between"><span class="ink-pill">نکته ${fa(state.tipIndex+1)} از ۳</span><button class="circle-btn is-surface" style="width:36px;height:36px;" onclick="state.modal=null;render();">${I.x}</button></div><h2 style="margin:0;font-size:1.15rem;font-weight:900;">${cur.t}</h2><p class="subtitle" style="font-size:13.5px;line-height:1.85;margin:0;">${cur.p}</p><div class="row" style="gap:8px;">${state.tipIndex>0?`<button class="btn btn-surface" onclick="state.tipIndex--;render();">قبلی</button>`:''}<button class="btn btn-obsidian" style="flex:1;" onclick="${state.tipIndex<2?'state.tipIndex++;render();':'state.modal=null;render();'}">${state.tipIndex<2?'کارت بعدی':'متوجه شدم'}</button></div></div></div>`;
+      }
+      if (m === 'S-09') {
+        return `<div class="sheet-backdrop" onclick="if(event.target===this){state.modal=null;render();}"><div class="sheet stack" style="gap:14px;"><div class="sheet-handle"></div><div class="row-between"><span class="badge role-registered">${I.cloud} بکاپ ابری رایگان</span><button class="circle-btn is-surface" style="width:36px;height:36px;" onclick="state.modal=null;render();">${I.x}</button></div>${state.otpStep==='email'?`<h2 style="margin:0;font-size:1.15rem;font-weight:900;">ورود اختیاری با ایمیل</h2><p class="subtitle" style="margin:0;">بدون نیاز به شماره موبایل. تاریخچه ۳۰ روزه و بکاپ خودکار رایگان باز می‌شود.</p><div class="field"><label for="otpEmail">آدرس ایمیل</label><input id="otpEmail" class="input ${state.otpErr?'is-error':''}" dir="ltr" style="text-align:left;" placeholder="you@example.com" value="${esc(state.emailInput)}" oninput="state.emailInput=this.value;state.otpErr='';"/>${state.otpErr?`<span class="help is-error">${state.otpErr}</span>`:`<span class="help">کد آزمایشی دمو: 123456</span>`}</div><button class="btn btn-obsidian btn-block" onclick="submitOtpEmail()">ارسال کد ۶ رقمی</button>`:`<h2 style="margin:0;font-size:1.1rem;font-weight:900;">کد تأیید</h2><p class="subtitle" style="margin:0;">کد ارسال‌شده به <strong dir="ltr">${esc(state.emailInput)}</strong> (دمو: 123456)</p><div class="field"><input id="otpCode" class="input tabular-nums ${state.otpErr?'is-error':''}" dir="ltr" style="text-align:center;letter-spacing:.35em;font-weight:900;" maxlength="6" placeholder="123456" value="${esc(state.otpInput)}" oninput="state.otpInput=this.value;state.otpErr='';"/>${state.otpErr?`<span class="help is-error">${state.otpErr}</span>`:''}</div><button class="btn btn-obsidian btn-block" onclick="verifyOtpCode()">تأیید و ادغام داده‌ها</button><button class="btn btn-ghost btn-sm" onclick="state.otpStep='email';state.otpErr='';render();">تغییر ایمیل</button>`}</div></div>`;
+      }
+      if (m === 'S-10') {
+        return `<div class="sheet-backdrop" onclick="if(event.target===this){state.modal=null;render();}"><div class="sheet stack" style="gap:14px;"><div class="sheet-handle"></div><div class="row-between"><span class="badge role-pro">${I.crown} Typist Pro</span><button class="circle-btn is-surface" style="width:36px;height:36px;" onclick="state.modal=null;render();">${I.x}</button></div>${role.isPro?`<h2 style="margin:0;font-weight:900;">نسخه حرفه‌ای فعال است</h2><p class="subtitle" style="margin:0;">تمام بسته‌ها، تمرین تطبیقی نامحدود و هیت‌مپ برای همیشه باز هستند.</p><button class="btn btn-obsidian btn-block" onclick="state.modal=null;render();">بستن</button>`:`<div class="bento bento-marigold stack" style="gap:6px;padding:16px;"><strong style="font-size:1.25rem;font-weight:900;">فقط یک بار، برای همیشه</strong><div class="tabular-nums" style="font-size:1.75rem;font-weight:900;">۱۹۹,۰۰۰ تومان</div><span class="muted-ink">خرید یک‌باره از کافه بازار / مایکت · بدون اشتراک ماهانه</span></div><ul style="margin:0;padding-inline-start:18px;font-size:13px;color:var(--on-surface-muted);line-height:1.9;"><li>تمرین تطبیقی نامحدود روی حروف ضعیف</li><li>بسته‌های تخصصی (فروش/ادمین، رسمی، دشوار)</li><li>هیت‌مپ کامل کیبورد و تاریخچه نامحدود</li></ul><button class="btn btn-obsidian btn-block" onclick="state.role=roleObj().isReg?'registered-pro':'guest-pro';syncRoleDropdown();state.modal=null;showSnack('نسخه حرفه‌ای برای همیشه فعال شد.');render();">پرداخت دمو و فعال‌سازی</button><div class="row" style="gap:8px;"><button class="btn btn-surface btn-sm" style="flex:1;" onclick="state.modal=null;showSnack('پرداخت کامل نشد و چیزی فعال نشد.');render();">شبیه‌سازی خطا</button><button class="btn btn-ghost btn-sm" style="flex:1;" onclick="showSnack('خریدی روی این حساب استور پیدا نشد.');">بازیابی خرید</button></div>`}</div></div>`;
+      }
+      if (m === 'pause') return `<div class="sheet-backdrop is-center"><div class="sheet stack" style="gap:12px;text-align:center;"><h3 style="margin:0;font-weight:900;">تمرین متوقف شد</h3><p class="subtitle" style="margin:0;">ادامه می‌دهی یا بدون ثبت خارج می‌شوی؟</p><button class="btn btn-obsidian btn-block" onclick="state.modal=null;render();setTimeout(()=>document.getElementById('typingInput')?.focus(),40);">ادامه</button><button class="btn btn-surface btn-block" onclick="stopTimers();state.modal=null;state.screen='S-02';render();">خروج بدون ثبت</button></div></div>`;
+      if (m === 'share') {
+        const s = state.lastSession;
+        return `<div class="sheet-backdrop" onclick="if(event.target===this){state.modal=null;render();}"><div class="sheet stack" style="gap:14px;"><div class="sheet-handle"></div><div class="row-between"><strong style="font-size:1rem;font-weight:900;">کارت اشتراک رکورد</strong><button class="circle-btn is-surface" style="width:36px;height:36px;" onclick="state.modal=null;render();">${I.x}</button></div><div class="joined-pills is-2"><button class="jp-btn ${state.shareRatio==='chat'?'active':''}" onclick="state.shareRatio='chat';render();">چت (۴:۵)</button><button class="jp-btn ${state.shareRatio==='story'?'active':''}" onclick="state.shareRatio='story';render();">استوری (۹:۱۶)</button></div><div class="share-preview ${state.shareRatio==='story'?'is-story':''}"><span class="ink-pill" style="align-self:flex-start;">${s.isNewPB?I.trophy+' رکورد جدید':'پیشرفت تایپ'}</span><div class="row-between" style="align-items:flex-end;"><div><span class="muted-ink" style="display:block;">سرعت خالص</span><div class="tabular-nums ltr-isolate" style="font-size:2.1rem;font-weight:900;line-height:1;">${s.wpm} WPM</div></div><div style="text-align:left;"><span class="muted-ink" style="display:block;">دقت</span><div class="tabular-nums ltr-isolate" style="font-size:2.1rem;font-weight:900;line-height:1;">${s.acc}%</div></div></div><div class="row-between" style="border-top:1.5px solid rgba(21,23,25,0.18);padding-top:10px;font-size:11.5px;font-weight:800;"><span>تایپیست · تایپ فارسی موبایل</span><span class="ink-pill ltr-isolate">${s.deltaAcc>=0?'+':''}${s.deltaAcc}%</span></div></div><button class="btn btn-obsidian btn-block" onclick="state.modal=null;showSnack('تصویر کارت ساخته شد.');render();">${I.share} اشتراک‌گذاری تصویر</button><button class="btn btn-ghost btn-sm" onclick="copyShareText()">کپی متنی رکورد</button></div></div>`;
+      }
+      if (m === 'reminder') return `<div class="sheet-backdrop is-center"><div class="sheet stack" style="gap:12px;text-align:center;"><div class="icon-tile is-marigold" style="margin:0 auto;width:48px;height:48px;border-radius:16px;">${I.bell}</div><h3 style="margin:0;font-weight:900;">یادآور آرام روزانه؟</h3><p class="subtitle" style="margin:0;">هر روز ۱ بار ساعت ۲۱:۰۰. اگر ۳ روز بی‌توجه باشی، خودکار خاموش می‌شود.</p><button class="btn btn-obsidian btn-block" onclick="state.settings.reminder=true;state.modal=null;showSnack('یادآور روزانه فعال شد.');render();">بله، یادآوری کن</button><button class="btn btn-ghost btn-sm" onclick="state.modal=null;render();">فعلاً نه</button></div></div>`;
+      if (m === 'clearConfirm' || m === 'deleteConfirm') {
+        const isDel = m === 'deleteConfirm';
+        return `<div class="sheet-backdrop is-center"><div class="sheet stack" style="gap:12px;text-align:center;"><div class="icon-tile is-danger" style="margin:0 auto;width:48px;height:48px;border-radius:16px;">${I.trash}</div><h3 style="margin:0;font-weight:900;">${isDel?'حذف کامل حساب ابری؟':'پاک‌کردن تاریخچه محلی؟'}</h3><p class="subtitle" style="margin:0;">${isDel?'حساب و تمام بکاپ‌های ابری به‌طور دائم حذف می‌شوند.':'تمام تاریخچه محلی پاک می‌شود و قابل برگشت نیست.'}</p><button class="btn btn-danger btn-block" onclick="${isDel?"state.role='guest-free';syncRoleDropdown();state.modal=null;showSnack('حساب ابری حذف شد.');render();":"state.history=[];state.emptyMode=true;state.modal=null;showSnack('تاریخچه محلی پاک شد.');render();"}">بله، حذف کن</button><button class="btn btn-surface btn-block" onclick="state.modal=null;render();">انصراف</button></div></div>`;
+      }
+      return '';
+    }
+
+    function submitOtpEmail() {
+      const v = (state.emailInput || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { state.otpErr = 'آدرس ایمیل درست نیست.'; render(); return; }
+      state.otpErr = ''; state.otpInput = ''; state.otpStep = 'code'; render();
+    }
+    function verifyOtpCode() {
+      if ((state.otpInput || '').trim() !== '123456') { state.otpErr = 'کد اشتباه است (کد دمو: 123456).'; render(); return; }
+      state.email = state.emailInput.trim();
+      state.role = roleObj().isPro ? 'registered-pro' : 'registered-free';
+      syncRoleDropdown(); state.modal = null;
+      showSnack('حساب ابری فعال شد و تمرین‌های قبلی ادغام شدند.');
+      render();
+    }
+    function copyShareText() {
+      const s = state.lastSession;
+      navigator.clipboard?.writeText(`تایپیست | سرعت: ${s.wpm} WPM | دقت: ${s.acc}% | بدون نیم‌فاصله`).catch(()=>{});
+      state.modal = null; showSnack('متن رکورد کپی شد.'); render();
+    }
+
+    /* ==================== Admin Panels ==================== */
+    function runEditorLint() {
+      const txt = state.editorDraft, issues = [];
+      if (txt.includes('\u200C')) issues.push('شامل نیم‌فاصله (\\u200C) است.');
+      if (/ي|ى/.test(txt)) issues.push('شامل حرف عربی «ي» است.');
+      if (/ك/.test(txt)) issues.push('شامل حرف عربی «ك» است.');
+      if (/ة/.test(txt)) issues.push('شامل حرف عربی «ة» است.');
+      if (/[\u064B-\u065F\u0640]/.test(txt)) issues.push('شامل اعراب یا کشیده است.');
+      state.editorLint = issues;
+      if (!issues.length) { state.editorSavedVer++; showSnack(`نسخه ${fa(state.editorSavedVer)} منتشر شد.`); }
+      render();
+    }
+    function fixEditorLint() { state.editorDraft = normPersian(state.editorDraft); state.editorLint = []; showSnack('متن پالایش شد.'); render(); }
+
+    function renderAdminFrame() {
+      const isEditor = state.role === 'editor';
+      return `
+        <div class="admin-frame">
+          <aside class="admin-side">
+            <div class="row" style="margin-bottom:16px;padding:0 6px;">
+              <div class="proto-mark" style="width:36px;height:36px;border-radius:12px;background:var(--bento-mint);color:#151719;">ت</div>
+              <div><strong style="display:block;font-size:14px;">پنل تایپیست</strong><span class="badge ${roleObj().badgeClass}" style="margin-top:3px;">${roleObj().label}</span></div>
+            </div>
+            ${isEditor ? `<button class="admin-nav-btn active">${I.fileCheck} بسته‌های متن (A-01)</button>` : `
+              <button class="admin-nav-btn ${state.adminTab==='stats'?'active':''}" onclick="state.adminTab='stats';render();">${I.chart} آمار ناشناس (A-02)</button>
+              <button class="admin-nav-btn ${state.adminTab==='tx'?'active':''}" onclick="state.adminTab='tx';render();">${I.card} تراکنش‌های بازار</button>
+              <button class="admin-nav-btn ${state.adminTab==='flags'?'active':''}" onclick="state.adminTab='flags';render();">${I.flag} Feature Flags</button>
+            `}
+          </aside>
+          <section class="admin-main">
+            ${isEditor ? `
+              <div class="row-between wrap"><div><h1 class="app-title">بررسی و انتشار بسته متن</h1><p class="subtitle">بسته «ادمین فروش» · نسخه فعلی v${state.editorSavedVer}</p></div><span class="ink-pill">چک BR-01 / BR-02</span></div>
+              <div class="card stack">
+                <div class="field"><label for="lintArea">متن تمرینی (عمداً دارای نیم‌فاصله و «ي» عربی)</label><textarea id="lintArea" class="textarea" oninput="state.editorDraft=this.value;">${esc(state.editorDraft)}</textarea></div>
+                ${state.editorLint.length ? `<div class="card" style="background:var(--danger-container);border-color:transparent;"><strong style="color:var(--on-danger-container);font-size:13px;">خطای Lint پیش از انتشار:</strong><ul style="margin:6px 0 0;padding-inline-start:18px;font-size:12.5px;color:var(--on-danger-container);">${state.editorLint.map(i=>`<li>${i}</li>`).join('')}</ul></div>` : ''}
+                <div class="row wrap"><button class="btn btn-obsidian" onclick="runEditorLint()">بررسی Lint و انتشار</button><button class="btn btn-mint" onclick="fixEditorLint()">پالایش خودکار</button></div>
+              </div>
+            ` : state.adminTab === 'stats' ? `
+              <h1 class="app-title">داشبورد ناشناس سیستم</h1>
+              <div class="admin-kpis">
+                <div class="bento bento-periwinkle"><span class="muted-ink">MAU فعال</span><div class="tabular-nums" style="font-size:2rem;font-weight:900;">۱,۲۴۰</div><span class="ink-pill">هدف فاز ۱ ✓</span></div>
+                <div class="bento bento-coral"><span class="muted-ink">بازگشت روز ۱</span><div class="tabular-nums" style="font-size:2rem;font-weight:900;">۲۸.۴٪</div><span class="ink-pill">هدف ≥ ۲۵٪</span></div>
+                <div class="bento bento-marigold"><span class="muted-ink">تبدیل به پرو</span><div class="tabular-nums" style="font-size:2rem;font-weight:900;">۲.۱٪</div><span class="ink-pill">۲۶ فروش</span></div>
+                <div class="bento bento-mint"><span class="muted-ink">هزینه زیرساخت</span><div class="tabular-nums" style="font-size:1.65rem;font-weight:900;">۱.۲۵M ت</div><span class="ink-pill">AI: ۰ تومان</span></div>
+              </div>
+            ` : state.adminTab === 'tx' ? `
+              <h1 class="app-title">تطبیق تراکنش‌های کافه بازار</h1>
+              <div class="card" style="overflow-x:auto;"><table class="admin-table"><thead><tr><th>کد</th><th>کاربر</th><th>مبلغ</th><th>وضعیت</th><th>اقدام</th></tr></thead><tbody>${state.transactions.map((tx,i)=>`<tr><td class="ltr-isolate tabular-nums">${tx.id}</td><td dir="ltr">${tx.email}</td><td class="tabular-nums">${tx.amount}</td><td><span class="badge ${tx.status==='موفق'?'badge-success':'badge-warning'}">${tx.status}</span></td><td>${tx.status!=='موفق'?`<button class="btn btn-mint btn-sm" onclick="state.transactions[${i}].status='موفق';showSnack('تأیید دستی انجام شد.');render();">تأیید دستی</button>`:'—'}</td></tr>`).join('')}</tbody></table></div>
+            ` : `
+              <h1 class="app-title">Feature Flags</h1>
+              <div class="card">
+                <div class="list-row"><div><strong>فروش Typist Pro (v1.1)</strong><small>قفل بسته‌های تخصصی و نمایش S-10</small></div><label class="switch"><input type="checkbox" ${state.featureFlags.proEnabled?'checked':''} onchange="state.featureFlags.proEnabled=this.checked;showSnack('ذخیره شد.');"><span class="slider"></span></label></div>
+                <div class="list-row"><div><strong>ورود Email OTP (v1.1)</strong><small>بکاپ ابری رایگان در S-05 و S-07</small></div><label class="switch"><input type="checkbox" ${state.featureFlags.emailOtpEnabled?'checked':''} onchange="state.featureFlags.emailOtpEnabled=this.checked;showSnack('ذخیره شد.');"><span class="slider"></span></label></div>
+                <div class="list-row"><div><strong>سقف روزانه تطبیقی رایگان</strong><small>۱ جلسه/روز رایگان (تست آزاد همیشه آزاد)</small></div><label class="switch"><input type="checkbox" ${state.featureFlags.dailyLimitEnabled?'checked':''} onchange="state.featureFlags.dailyLimitEnabled=this.checked;showSnack('ذخیره شد.');"><span class="slider"></span></label></div>
+              </div>
+            `}
+          </section>
+        </div>
+      `;
+    }
+
+    /* ==================== Main Render ==================== */
+    function render() {
+      updateBadge();
+      const stage = document.getElementById('stage');
+      if (roleObj().isStaff) { stopTimers(); stage.innerHTML = renderAdminFrame(); return; }
+
+      const showNav = ['S-02','S-05','S-06','S-07'].includes(state.screen);
+      const views = { 'S-01':renderS01, 'S-02':renderS02, 'S-03':renderS03, 'S-04':renderS04, 'S-05':renderS05, 'S-06':renderS06, 'S-07':renderS07 };
+
+      stage.innerHTML = `
+        <div class="phone-frame">
+          <div class="status-notch" aria-hidden="true"></div>
+          <div class="status-bar"><span class="tabular-nums ltr-isolate">12:08</span><span class="tabular-nums ltr-isolate" style="font-size:10.5px;">5G · 88%</span></div>
+          <div class="app-viewport">${(views[state.screen]||renderS02)()}</div>
+          ${showNav ? `
+            <nav class="bottom-nav" aria-label="ناوبری پایین">
+              <button class="nav-tab ${state.screen==='S-02'?'active':''}" onclick="state.screen='S-02';render();">${I.home}<span>خانه</span></button>
+              <button class="nav-tab ${state.screen==='S-06'?'active':''}" onclick="state.screen='S-06';render();">${I.kb}<span>تمرین</span></button>
+              <button class="nav-tab ${state.screen==='S-05'?'active':''}" onclick="state.screen='S-05';render();">${I.chart}<span>پیشرفت</span></button>
+              <button class="nav-tab ${state.screen==='S-07'?'active':''}" onclick="state.screen='S-07';render();">${I.sliders}<span>تنظیمات</span></button>
+            </nav>
+          ` : ''}
+          ${renderModal()}
+        </div>
+      `;
+
+      if (state.screen === 'S-03') {
+        const inp = document.getElementById('typingInput');
+        if (inp) {
+          inp.value = state.typing.typed;
+          inp.addEventListener('paste', (e) => { e.preventDefault(); showSnack('اینجا فقط تایپ دستی محاسبه می‌شود.'); });
+          inp.addEventListener('keydown', (e) => { if (e.key === 'Backspace') state.typing.bsCount++; });
+          inp.addEventListener('input', (e) => {
+            const norm = normPersian(e.target.value);
+            if (!state.typing.started && norm.length) { state.typing.started = true; startClock(); }
+            const last = norm.slice(-1);
+            state.typing.latinStreak = /[a-zA-Z]/.test(last) ? state.typing.latinStreak + 1 : 0;
+            const warn = state.typing.latinStreak >= 3;
+            if (warn !== state.typing.englishWarn) {
+              state.typing.englishWarn = warn;
+              state.typing.typed = norm.slice(0, state.typing.target.length);
+              render();
+              setTimeout(() => { const r = document.getElementById('typingInput'); if (r) { r.focus(); r.setSelectionRange(r.value.length, r.value.length); } }, 10);
+              return;
+            }
+            if (norm.length > state.typing.typed.length) {
+              const idx = norm.length - 1;
+              if (idx < state.typing.target.length && norm[idx] !== state.typing.target[idx]) {
+                const exp = state.typing.target[idx];
+                state.typing.errorHits[exp] = (state.typing.errorHits[exp] || 0) + 1;
+              }
+            }
+            state.typing.typed = norm.slice(0, state.typing.target.length);
+            updateTypingDom();
+            if (state.typing.typed.length >= state.typing.target.length) finishSession();
+          });
+        }
+      }
+    }
+
+    function syncRoleDropdown() { document.getElementById('roleSelect').value = state.role; }
+    function toggleTheme() {
+      state.isDark = !state.isDark;
+      document.documentElement.classList.toggle('theme-dark', state.isDark);
+      document.getElementById('themeLabel').textContent = state.isDark ? 'مه‌سبز' : 'آبسیدین';
+      document.getElementById('themeIcon').innerHTML = state.isDark ? `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"></line><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"></line>` : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+      render();
+    }
+
+    document.getElementById('roleSelect').addEventListener('change', (e) => {
+      state.role = e.target.value; state.modal = null;
+      if (!roleObj().isStaff && state.screen === 'S-03') state.screen = 'S-02';
+      render(); showSnack(`نقش: ${roleObj().label}`);
+    });
+    document.getElementById('emptyToggle').addEventListener('click', (e) => {
+      state.emptyMode = !state.emptyMode;
+      e.currentTarget.classList.toggle('is-active', state.emptyMode);
+      state.modal = null;
+      if (state.emptyMode) { state.dailyDone = false; state.screen = roleObj().isStaff ? state.screen : 'S-01'; }
+      else { if (!state.history.length) state.history = JSON.parse(JSON.stringify(SAMPLE_HISTORY)); state.screen = 'S-02'; }
+      render();
+    });
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    render();
+  </script>
+</body>
+</html>

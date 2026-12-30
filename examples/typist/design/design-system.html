@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دیزاین سیستم تایپیست v2.0 | Editorial Neo-Bento</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: var(--leading-normal);
+      background-color: var(--bg);
+      color: var(--on-bg);
+      transition: background-color var(--duration-normal) var(--ease-standard),
+                  color var(--duration-normal) var(--ease-standard);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-sticky);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--on-bg); }
+    .brand-mark {
+      width: 42px; height: 42px;
+      border-radius: 14px;
+      background: var(--bento-obsidian);
+      color: #fff;
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 1.2rem;
+      position: relative;
+    }
+    .theme-dark .brand-mark { background: var(--bento-mint); color: var(--bento-ink); }
+    .brand-mark::after {
+      content: ""; position: absolute; bottom: 8px;
+      width: 14px; height: 2.5px; border-radius: 2px; background: var(--bento-coral);
+    }
+    .brand-title { font-weight: 900; font-size: 1.05rem; line-height: 1.15; }
+    .brand-sub { font-size: 11.5px; color: var(--on-surface-muted); }
+
+    .topbar-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+    .topbar-nav a {
+      color: var(--on-surface-muted); text-decoration: none;
+      font-size: 13px; font-weight: 600;
+      padding: 7px 12px; border-radius: var(--radius-full);
+      transition: background-color var(--duration-fast), color var(--duration-fast);
+    }
+    .topbar-nav a:hover { background: var(--surface-container); color: var(--on-bg); }
+
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 8px;
+      height: 42px; padding: 0 16px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border-strong);
+      background: var(--ink-pill-bg);
+      color: var(--ink-pill-fg);
+      font-family: inherit; font-size: 13px; font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--duration-fast) var(--ease-emphasized);
+    }
+    .theme-dark .theme-toggle { background: var(--bento-mint); color: var(--bento-ink); border-color: transparent; }
+    .theme-toggle:active { transform: scale(0.95); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    /* Hero Neo-Bento Grid */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: 1.15fr 0.9fr 0.95fr;
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+    .bento-card {
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+    }
+    .bento-surface { background: var(--surface); border: 1px solid var(--border); }
+    .bento-periwinkle { background: var(--bento-periwinkle); color: var(--bento-ink); }
+    .bento-coral { background: var(--bento-coral); color: var(--bento-ink); }
+    .bento-marigold { background: var(--bento-marigold); color: var(--bento-ink); }
+    .bento-mint { background: var(--bento-mint); color: var(--bento-ink); }
+    .bento-obsidian { background: #17191A; color: #F2F4F2; }
+
+    .ink-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--ink-pill-bg);
+      color: var(--ink-pill-fg);
+      font-size: 11.5px; font-weight: 700;
+      white-space: nowrap;
+    }
+    .circle-btn {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: var(--circle-btn-bg);
+      color: var(--circle-btn-fg);
+      display: grid; place-items: center;
+      font-size: 18px; font-weight: 700;
+      cursor: pointer; flex-shrink: 0;
+      transition: transform var(--duration-fast) var(--ease-emphasized);
+    }
+    .circle-btn:hover { transform: scale(1.06); }
+    .circle-btn:active { transform: scale(0.94); }
+    .circle-btn.is-dark { background: #17191A; color: #FFFFFF; }
+
+    .hero-h1 {
+      margin: 0; font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+      font-weight: 900; line-height: 1.2; letter-spacing: -0.02em;
+    }
+    .hero-p { margin: 8px 0 0; color: var(--on-surface-muted); font-size: 14.5px; line-height: 1.75; }
+
+    /* 7-day circular streak pills */
+    .day-pills {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;
+      text-align: center;
+    }
+    .day-col small { display: block; font-size: 10.5px; font-weight: 700; opacity: 0.78; margin-bottom: 5px; }
+    .day-circle {
+      width: 100%; aspect-ratio: 1; border-radius: 50%;
+      background: rgba(255,255,255,0.88);
+      color: #17191A;
+      font-size: 11px; font-weight: 800;
+      display: grid; place-items: center;
+    }
+    .day-circle.active { background: #17191A; color: #FFFFFF; }
+
+    /* Calm S-03 Typing Specimen inside Hero */
+    .typing-stage {
+      font-size: 1.15rem; line-height: var(--leading-typing); font-weight: 500;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 14px 16px;
+    }
+    .ch-ok { color: var(--char-correct); }
+    .ch-err {
+      color: var(--char-error); background: var(--char-error-bg);
+      text-decoration: underline; text-decoration-thickness: 2px;
+      text-underline-offset: 6px; border-radius: 3px; padding: 0 1px;
+    }
+    .ch-cur {
+      background: var(--char-cursor-bg); color: #17191A;
+      border-inline-start: 2.5px solid var(--char-cursor-bar);
+      border-radius: 3px; padding: 0 2px;
+    }
+    .ch-next { color: var(--char-untyped); }
+
+    /* Section Head */
+    .section { margin-bottom: 44px; scroll-margin-top: 84px; }
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+      margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .section-head h2 { margin: 0 0 4px; font-size: var(--text-h2); font-weight: 900; }
+    .section-head p { margin: 0; font-size: 13px; color: var(--on-surface-muted); }
+
+    .group-label { font-size: 13.5px; font-weight: 800; color: var(--on-surface-muted); margin: 22px 0 12px; }
+
+    /* Swatches */
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .swatch-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+    }
+    .swatch-color {
+      height: 86px; padding: 12px 14px;
+      display: flex; align-items: flex-end; justify-content: space-between;
+      font-size: 12.5px; font-weight: 800;
+      border-bottom: 1px solid var(--border);
+    }
+    .swatch-pill {
+      padding: 2px 9px; border-radius: 99px;
+      background: color-mix(in srgb, currentColor 14%, transparent);
+      font-size: 11px; font-weight: 700;
+    }
+    .swatch-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
+    .swatch-token {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; padding: 2px 7px; border-radius: 6px;
+      background: var(--surface-container); color: var(--on-surface-muted);
+    }
+    .swatch-why { margin: 0; font-size: 12.5px; color: var(--on-surface-muted); line-height: 1.65; }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); padding: 22px;
+    }
+
+    /* Typography rows */
+    .type-row {
+      display: grid; grid-template-columns: 185px 1fr; gap: 16px;
+      align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--border);
+    }
+    .type-row:first-child { padding-top: 0; }
+    .type-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .type-meta { font-size: 12px; color: var(--on-surface-muted); }
+    .type-meta strong { display: block; color: var(--on-surface); font-size: 13px; }
+
+    /* Buttons */
+    .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 0 20px;
+      border-radius: var(--radius-full); border: 1.5px solid transparent;
+      font-family: inherit; font-size: 14px; font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--duration-fast) var(--ease-emphasized), background-color var(--duration-fast);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: var(--on-primary); }
+    .btn-obsidian { background: #17191A; color: #FFFFFF; }
+    .theme-dark .btn-obsidian { background: #F2F4F2; color: #17191A; }
+    .btn-coral { background: var(--bento-coral); color: var(--bento-ink); }
+    .btn-marigold { background: var(--bento-marigold); color: var(--bento-ink); }
+    .btn-mint { background: var(--bento-mint); color: var(--bento-ink); }
+    .btn-outline { background: transparent; color: var(--on-surface); border-color: var(--border-strong); }
+    .btn-danger { background: var(--danger-container); color: var(--on-danger-container); }
+
+    /* Dual Joined Pill Selector (from Revenue screen!) */
+    .joined-pills {
+      display: inline-flex; align-items: stretch;
+      border-radius: var(--radius-full);
+      background: var(--surface); border: 1.5px solid var(--border-strong);
+      overflow: hidden;
+    }
+    .joined-pills button {
+      border: none; background: transparent; color: var(--on-surface);
+      font-family: inherit; font-size: 13px; font-weight: 700;
+      padding: 10px 18px; cursor: pointer;
+    }
+    .joined-pills button + button { border-inline-start: 1.5px solid var(--border-strong); }
+    .joined-pills button.active { background: var(--bento-obsidian); color: #fff; }
+    .theme-dark .joined-pills button.active { background: var(--bento-mint); color: #17191A; }
+
+    /* Bar Chart on Coral Card (from Revenue screen!) */
+    .bar-chart {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+      align-items: end; height: 120px; padding-top: 26px; position: relative;
+    }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; position: relative; }
+    .bar-pill {
+      width: 100%; border-radius: 10px;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(23,25,26,0.16),
+        rgba(23,25,26,0.16) 4px,
+        rgba(255,255,255,0.22) 4px,
+        rgba(255,255,255,0.22) 8px
+      );
+      border: 1.5px solid rgba(23,25,26,0.18);
+    }
+    .bar-pill.active {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(196,232,225,0.92),
+        rgba(196,232,225,0.92) 5px,
+        rgba(255,255,255,0.68) 5px,
+        rgba(255,255,255,0.68) 9px
+      );
+      border-color: #17191A;
+    }
+    .bar-tip {
+      position: absolute; top: -28px;
+      background: #17191A; color: #fff;
+      font-size: 10.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 99px; white-space: nowrap;
+    }
+    .bar-lbl { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 99px; }
+    .bar-lbl.active { background: #17191A; color: #fff; }
+
+    /* Stacked Folder Deck (from Categories screen!) */
+    .deck-wrap { display: flex; flex-direction: column; }
+    .deck-item {
+      border-radius: 26px 26px 0 0;
+      padding: 18px 20px 30px;
+      margin-bottom: -16px;
+      display: flex; align-items: center; justify-content: space-between;
+      color: #17191A;
+    }
+    .deck-item:last-child { border-radius: 26px; margin-bottom: 0; padding-bottom: 22px; }
+    .deck-item strong { font-size: 1.15rem; font-weight: 900; }
+
+    /* Forms */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; font-weight: 700; }
+    .input {
+      height: 48px; padding: 0 16px;
+      border-radius: var(--radius-md); border: 1.5px solid var(--border-strong);
+      background: var(--bg); color: var(--on-bg); font-family: inherit; font-size: 14px; outline: none;
+    }
+    .input:focus, .input.is-focus { border-color: var(--primary); box-shadow: var(--focus-ring); }
+    .input.is-error { border-color: var(--danger); box-shadow: var(--focus-ring-danger); }
+    .help { font-size: 12px; color: var(--on-surface-muted); }
+    .help.is-error { color: var(--danger); font-weight: 600; }
+
+    /* Badges & Role Pills */
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: var(--radius-full);
+      font-size: 12px; font-weight: 700; white-space: nowrap;
+    }
+    .role-guest { background: var(--role-guest-bg); color: var(--role-guest-fg); }
+    .role-registered { background: var(--role-registered-bg); color: var(--role-registered-fg); }
+    .role-pro { background: var(--role-pro-bg); color: var(--role-pro-fg); }
+    .role-editor { background: var(--role-editor-bg); color: var(--role-editor-fg); }
+    .role-admin { background: var(--role-admin-bg); color: var(--role-admin-fg); }
+
+    /* Bottom Nav Neo-Bento Specimen */
+    .bottom-nav-demo {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      background: #17191A; padding: 10px; border-radius: 26px; max-width: 400px;
+    }
+    .nav-pill {
+      border: none; background: transparent; color: #A7B0AA;
+      font-family: inherit; font-size: 11.5px; font-weight: 700;
+      padding: 10px 6px; border-radius: 18px;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      cursor: pointer; transition: background-color 140ms, color 140ms;
+    }
+    .nav-pill.active { background: var(--bento-mint); color: #17191A; }
+    .nav-pill svg { width: 20px; height: 20px; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .states-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .state-card {
+      background: var(--surface); border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-xl); padding: 22px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .state-card.err { border-style: solid; border-color: color-mix(in srgb, var(--danger) 40%, transparent); background: color-mix(in srgb, var(--danger-container) 30%, var(--surface)); }
+    .state-card h3 { margin: 0; font-size: 1rem; font-weight: 800; }
+    .state-card p { margin: 0; font-size: 13px; color: var(--on-surface-muted); }
+
+    .footer { text-align: center; padding-top: 28px; border-top: 1px solid var(--border); color: var(--on-surface-muted); font-size: 13px; }
+
+    @media (max-width: 960px) {
+      .hero-bento { grid-template-columns: 1fr; }
+      .topbar-nav { display: none; }
+      .type-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <div class="brand-mark">ت</div>
+        <div>
+          <div class="brand-title">تایپیست <span style="opacity:.6;font-weight:600;font-size:.85em;">v2.0</span></div>
+          <div class="brand-sub">Editorial Neo-Bento Design System</div>
+        </div>
+      </a>
+      <nav class="topbar-nav">
+        <a href="#colors">رنگ‌ها</a>
+        <a href="#bento">الگوهای Bento</a>
+        <a href="#typography">تایپوگرافی</a>
+        <a href="#buttons">دکمه‌ها</a>
+        <a href="#forms">فرم و نقش‌ها</a>
+        <a href="#states">حالت‌ها</a>
+      </nav>
+      <button id="themeToggle" class="theme-toggle" type="button">
+        <span id="themeLabel">تم آبسیدین (تاریک)</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero Neo-Bento -->
+    <section class="hero-bento">
+      <article class="bento-card bento-surface">
+        <div>
+          <span class="ink-pill" style="margin-bottom:12px;">مه‌سبز · آبسیدین · بلوک‌های رنگی</span>
+          <h1 class="hero-h1">هویت بصری تازه «تایپیست»</h1>
+          <p class="hero-p">
+            کارت‌های رنگی زنده با کنتراست بالا در خانه، پیشرفت و بسته‌ها — در حالی که صفحه تمرین (<strong>S-03</strong>) همچنان ۱۰۰٪ مات، آرام و بدون حواس‌پرتی می‌ماند.
+          </p>
+        </div>
+        <div class="typing-stage" aria-label="نمونه صفحه تمرین S-03">
+          <span class="ch-ok">قرار شد فردا </span><span class="ch-err">گ</span><span class="ch-ok">بل از جلسه </span><span class="ch-cur">پ</span><span class="ch-next">یام کوتاه بفرستم.</span>
+        </div>
+      </article>
+
+      <article class="bento-card bento-periwinkle">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div>
+            <strong style="font-size:1.3rem;font-weight:900;display:block;">تمرین امروز</strong>
+            <span style="font-size:13px;font-weight:600;opacity:.82;">۳ دقیقه · بدون نیم‌فاصله</span>
+          </div>
+          <button class="circle-btn" aria-label="شروع تمرین"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="17" x2="7" y2="7"></line><polyline points="7 16 7 7 16 7"></polyline></svg></button>
+        </div>
+        <div class="day-pills tabular-nums">
+          <div class="day-col"><small>ش</small><div class="day-circle">89%</div></div>
+          <div class="day-col"><small>ی</small><div class="day-circle">91%</div></div>
+          <div class="day-col"><small>د</small><div class="day-circle active">94%</div></div>
+          <div class="day-col"><small>س</small><div class="day-circle">92%</div></div>
+          <div class="day-col"><small>چ</small><div class="day-circle" style="opacity:.55;">—</div></div>
+          <div class="day-col"><small>پ</small><div class="day-circle" style="opacity:.55;">—</div></div>
+          <div class="day-col"><small>ج</small><div class="day-circle" style="opacity:.55;">—</div></div>
+        </div>
+      </article>
+
+      <article class="bento-card bento-coral">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12.5px;font-weight:800;letter-spacing:.02em;">دقت تایپ خالص</span>
+          <span class="ink-pill tabular-nums ltr-isolate">+4.2%</span>
+        </div>
+        <div class="tabular-nums ltr-isolate" style="font-size:2.7rem;font-weight:900;line-height:1;letter-spacing:-0.03em;">94.2%</div>
+        <div class="bar-chart">
+          <div class="bar-col"><div class="bar-pill" style="height:52%;"></div><span class="bar-lbl">ش</span></div>
+          <div class="bar-col"><div class="bar-pill" style="height:66%;"></div><span class="bar-lbl">ی</span></div>
+          <div class="bar-col"><span class="bar-tip tabular-nums ltr-isolate">94.2%</span><div class="bar-pill active" style="height:94%;"></div><span class="bar-lbl active">د</span></div>
+          <div class="bar-col"><div class="bar-pill" style="height:78%;"></div><span class="bar-lbl">س</span></div>
+          <div class="bar-col"><div class="bar-pill" style="height:70%;"></div><span class="bar-lbl">چ</span></div>
+          <div class="bar-col"><div class="bar-pill" style="height:60%;"></div><span class="bar-lbl">پ</span></div>
+          <div class="bar-col"><div class="bar-pill" style="height:48%;"></div><span class="bar-lbl">ج</span></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 1. Colors -->
+    <section id="colors" class="section">
+      <div class="section-head">
+        <div>
+          <h2>پالت رنگ v2.0 و چرایی هر کد</h2>
+          <p>تمام کنتراست‌های WCAG 2.1 روی هر دو تم مه‌سبز و آبسیدین مات محاسبه شده‌اند.</p>
+        </div>
+        <span class="ink-pill">WCAG AA/AAA</span>
+      </div>
+
+      <div class="swatch-grid">
+        <article class="swatch-card">
+          <div class="swatch-color" style="background:var(--bg);color:var(--on-bg);">
+            <span>پس‌زمینه پایه</span>
+            <span class="swatch-pill ltr-isolate" data-light="14.42:1" data-dark="15.96:1">14.42:1</span>
+          </div>
+          <div class="swatch-body">
+            <div style="display:flex;justify-content:space-between;"><strong>Background</strong><span class="swatch-token">--bg</span></div>
+            <p class="swatch-why">مه‌سبز روشن (<code>#E3EAE5</code>) برای روز و آبسیدین مات (<code>#17191A</code>) برای شب — حس ادیتوریال و بدون خیرگی.</p>
+          </div>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-color" style="background:var(--bento-periwinkle);color:var(--bento-ink);">
+            <span>آبی-یاسی · تمرین</span>
+            <span class="swatch-pill ltr-isolate" data-light="5.19:1" data-dark="6.76:1">5.19:1</span>
+          </div>
+          <div class="swatch-body">
+            <div style="display:flex;justify-content:space-between;"><strong>Periwinkle</strong><span class="swatch-token">--bento-periwinkle</span></div>
+            <p class="swatch-why">کارت اصلی «تمرین امروز» در <code>S-02</code> و نشان مدیر محتوا — زنده و متمایز از آبی سنتی پیام‌رسان‌ها.</p>
+          </div>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-color" style="background:var(--bento-coral);color:var(--bento-ink);">
+            <span>مرجانی گرم · KPI</span>
+            <span class="swatch-pill ltr-isolate" data-light="5.94:1" data-dark="6.95:1">5.94:1</span>
+          </div>
+          <div class="swatch-body">
+            <div style="display:flex;justify-content:space-between;"><strong>Warm Coral</strong><span class="swatch-token">--bento-coral</span></div>
+            <p class="swatch-why">کارت قهرمان دقت/پیشرفت و کارت اشتراک رکورد. عمداً از قرمز خطای تایپ تفکیک شده است.</p>
+          </div>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-color" style="background:var(--bento-marigold);color:var(--bento-ink);">
+            <span>زرد مارگُلد · Pro</span>
+            <span class="swatch-pill ltr-isolate" data-light="11.05:1" data-dark="11.05:1">11.05:1</span>
+          </div>
+          <div class="swatch-body">
+            <div style="display:flex;justify-content:space-between;"><strong>Marigold</strong><span class="swatch-token">--bento-marigold</span></div>
+            <p class="swatch-why">برای حروف چالشی، استریک آرام و <strong>Typist Pro</strong> — بیشترین خوانایی با جوهر سیاه.</p>
+          </div>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-color" style="background:var(--bento-mint);color:var(--bento-ink);">
+            <span>نعنایی یخی · فعال</span>
+            <span class="swatch-pill ltr-isolate" data-light="13.42:1" data-dark="13.42:1">13.42:1</span>
+          </div>
+          <div class="swatch-body">
+            <div style="display:flex;justify-content:space-between;"><strong>Ice Mint</strong><span class="swatch-token">--bento-mint</span></div>
+            <p class="swatch-why">کپسول تب فعال در نوار پایین، بکاپ ابری رایگان (<code>Email OTP</code>) و چیپ‌های آرامش‌بخش.</p>
+          </div>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-color" style="background:var(--danger);color:var(--on-danger);">
+            <span>قرمز خطای تایپ</span>
+            <span class="swatch-pill ltr-isolate" data-light="5.64:1" data-dark="8.05:1">5.64:1</span>
+          </div>
+          <div class="swatch-body">
+            <div style="display:flex;justify-content:space-between;"><strong>Danger / Error</strong><span class="swatch-token">--danger</span></div>
+            <p class="swatch-why">آجری عمیق + خط زیرین صرفاً برای غلط‌های تایپی داخل <code>S-03</code> تا با مرجانی کارت KPI اشتباه نشود.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Signature Bento Patterns -->
+    <section id="bento" class="section">
+      <div class="section-head">
+        <div>
+          <h2>الگوهای امضای Neo-Bento (بسته‌ها و ناوبری)</h2>
+          <p>الهام‌گرفته از کارت‌های پشته‌شده <code>CATEGORIES</code>، کپسول دوتایی و نوار پایین آبسیدین.</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="deck-wrap" aria-label="کارت‌های پشته‌شده بسته‌های متن S-06">
+          <div class="deck-item" style="background:var(--bento-coral);">
+            <div><strong>محاوره و چت روزمره</strong><div style="font-size:12px;font-weight:600;">رایگان · بدون نیم‌فاصله</div></div>
+            <button class="circle-btn is-dark" aria-label="باز کردن"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="17" x2="7" y2="7"></line><polyline points="7 16 7 7 16 7"></polyline></svg></button>
+          </div>
+          <div class="deck-item" style="background:#151719;color:#F4F7F5;">
+            <div><strong>کاری و هماهنگی پایه</strong><div style="font-size:12px;opacity:.78;">رایگان · رسمی ساده</div></div>
+            <button class="circle-btn" aria-label="باز کردن"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="17" x2="7" y2="7"></line><polyline points="7 16 7 7 16 7"></polyline></svg></button>
+          </div>
+          <div class="deck-item" style="background:var(--bento-marigold);">
+            <div><strong>ادمین فروش و پشتیبانی</strong><div style="font-size:12px;font-weight:700;">ویژه Typist Pro</div></div>
+            <button class="circle-btn is-dark" aria-label="قفل پرو"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="17" x2="7" y2="7"></line><polyline points="7 16 7 7 16 7"></polyline></svg></button>
+          </div>
+        </div>
+
+        <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--on-surface-muted);margin-bottom:8px;">فیلتر کپسولی دوتایی چسبیده</div>
+            <div class="joined-pills">
+              <button class="active" type="button">۷ روز</button>
+              <button type="button">۳۰ روز</button>
+              <button type="button">همه</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--on-surface-muted);margin-bottom:8px;">نوار ناوبری پایین آبسیدین + کپسول نعنایی</div>
+            <div class="bottom-nav-demo" role="tablist">
+              <button class="nav-pill active" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path></svg>
+                خانه
+              </button>
+              <button class="nav-pill" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M8 14h8"></path></svg>
+                تمرین
+              </button>
+              <button class="nav-pill" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"></path><path d="m7 14 4-4 4 3 5-6"></path></svg>
+                پیشرفت
+              </button>
+              <button class="nav-pill" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+                تنظیمات
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Typography -->
+    <section id="typography" class="section">
+      <div class="section-head">
+        <div><h2>تایپوگرافی و اعداد هم‌عرض</h2><p>فونت <strong>Vazirmatn</strong> با وزن‌های سنگین <code>800/900</code> روی کارت‌های Bento و <code>tabular-nums</code>.</p></div>
+      </div>
+      <div class="panel">
+        <div class="type-row">
+          <div class="type-meta"><strong>Display / Black 900</strong>Tabular Nums</div>
+          <div class="tabular-nums ltr-isolate" style="font-size:2.4rem;font-weight:900;line-height:1.1;">94.2% · 34 WPM</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><strong>Heading / 28px</strong>ExtraBold 800</div>
+          <div style="font-size:var(--text-h1);font-weight:800;">روی کیبورد خودت، آرام و دقیق</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><strong>Typing Canvas / 22px</strong>Line-height 2.05</div>
+          <div style="font-size:var(--text-typing);font-weight:500;line-height:var(--leading-typing);">تمرین آرام و بدون نیم‌فاصله با فاصله خط آزاد برای وضوح نقاط فارسی.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Buttons -->
+    <section id="buttons" class="section">
+      <div class="section-head">
+        <div><h2>دکمه‌های کپسولی و دایره‌ای</h2><p>حداقل ارتفاع <code>48dp</code> با کنتراست کامل و فیدبک لمس نرم.</p></div>
+      </div>
+      <div class="panel demo-row">
+        <button class="btn btn-obsidian" type="button">شروع تمرین امروز</button>
+        <button class="btn btn-primary" type="button">دکمه اصلی</button>
+        <button class="btn btn-coral" type="button">اشتراک رکورد</button>
+        <button class="btn btn-marigold" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="m2 17 3-10 4.5 4L12 5l2.5 6L19 7l3 10z"></path><line x1="4" y1="20" x2="20" y2="20"></line></svg> خرید پرو (۱۹۹,۰۰۰ ت)</button>
+        <button class="btn btn-mint" type="button">بکاپ ابری رایگان</button>
+        <button class="btn btn-outline" type="button">انصراف</button>
+        <button class="btn btn-danger" type="button">حذف تاریخچه</button>
+        <button class="btn btn-obsidian" type="button" disabled>غیرفعال</button>
+      </div>
+    </section>
+
+    <!-- 5. Forms & Roles -->
+    <section id="forms" class="section">
+      <div class="section-head">
+        <div><h2>فیلدهای فرم و نشانگر نقش‌های کاربری</h2><p>پوشش تمام ۶ نقش سند <code>02-brd.md</code>.</p></div>
+      </div>
+      <div class="panel" style="display:flex;flex-direction:column;gap:20px;">
+        <div class="form-grid">
+          <div class="field">
+            <label for="e1">ایمیل (عادی)</label>
+            <input id="e1" class="input" dir="ltr" style="text-align:left;" placeholder="you@mail.com" />
+          </div>
+          <div class="field">
+            <label for="e2">فوکوس فعال</label>
+            <input id="e2" class="input is-focus" value="ادمین فروش و پشتیبانی" />
+          </div>
+          <div class="field">
+            <label for="e3">خطا</label>
+            <input id="e3" class="input is-error" dir="ltr" style="text-align:left;" value="amir@wrong" />
+            <span class="help is-error">آدرس ایمیل درست نیست. دوباره بررسی کن.</span>
+          </div>
+        </div>
+        <div class="demo-row">
+          <span class="badge role-guest">مهمان رایگان (v1.0)</span>
+          <span class="badge role-registered">ثبت‌نام‌شده رایگان</span>
+          <span class="badge role-pro"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="m2 17 3-10 4.5 4L12 5l2.5 6L19 7l3 10z"></path><line x1="4" y1="20" x2="20" y2="20"></line></svg> کاربر پرو — مادام‌العمر</span>
+          <span class="badge role-editor">مدیر محتوا (A-01)</span>
+          <span class="badge role-admin">ادمین سیستم (A-02)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. States -->
+    <section id="states" class="section">
+      <div class="section-head">
+        <div><h2>حالت‌های خالی و خطا</h2><p>میکروکپی واقعی از <code>04-scenarios-and-flows.md</code>.</p></div>
+      </div>
+      <div class="states-grid">
+        <article class="state-card">
+          <h3>هنوز روندی ثبت نشده</h3>
+          <p>اولین تمرین ۴۵ ثانیه‌ای را بزن تا نمودار دقت و سرعتت رسم شود.</p>
+          <button class="btn btn-obsidian" type="button">شروع تست پایه</button>
+        </article>
+        <article class="state-card">
+          <h3>در حال شناخت تایپ تو</h3>
+          <p>برای تشخیص دقیق حروف چالشی، هر حرف باید حداقل ۱۵ بار دیده شود.</p>
+          <button class="btn btn-mint" type="button">تمرین امروز</button>
+        </article>
+        <article class="state-card err">
+          <h3>فایل پشتیبان نامعتبر</h3>
+          <p>داده‌های فعلی تو بدون هیچ تغییری محفوظ ماندند.</p>
+          <button class="btn btn-outline" type="button">انتخاب فایل دیگر</button>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      دیزاین سیستم <strong>تایپیست v2.0 (Editorial Neo-Bento)</strong> · متصل به <code>design/tokens.css</code>
+    </footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(isDark) {
+      root.classList.toggle('theme-dark', isDark);
+      themeLabel.textContent = isDark ? 'تم مه‌سبز (روشن)' : 'تم آبسیدین (تاریک)';
+      document.querySelectorAll('.swatch-pill[data-light]').forEach((el) => {
+        el.textContent = isDark ? el.dataset.dark : el.dataset.light;
+      });
+      try { localStorage.setItem('typist-theme-v2', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    const saved = (() => { try { return localStorage.getItem('typist-theme-v2'); } catch (e) { return null; } })();
+    if (saved === 'dark') applyTheme(true);
+    toggleBtn.addEventListener('click', () => applyTheme(!root.classList.contains('theme-dark')));
+
+    document.querySelectorAll('.bottom-nav-demo .nav-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.bottom-nav-demo .nav-pill').forEach((el) => el.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.joined-pills button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.joined-pills button').forEach((el) => el.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+/* ==========================================================================
+   Typist (تایپیست) — Design System Tokens v2.0
+   Direction: Editorial Neo-Bento
+   Light: Soft Sage-Mist (#E3EAE5) | Dark: Matte Obsidian (#17191A)
+   Bento Blocks: Periwinkle · Warm Coral · Marigold · Ice Mint
+   Red Line: S-03 Typing Canvas stays 100% calm matte with deep brick error
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  /* ---------------- Surface & Neutral Tokens: Light (Sage-Mist) ---------------- */
+  --bg: #DDE6E0;
+  --surface: #F5F8F6;
+  --surface-container: #CFDAD3;
+  --surface-container-high: #C2CFC7;
+
+  --border: #BAC7BF;
+  --border-strong: #9DAEA4;
+
+  --on-bg: #17191A;
+  --on-surface: #17191A;
+  --on-surface-muted: #4B524E;
+  --on-surface-subtle: #5A625D;
+
+  /* ---------------- Brand & Primary ---------------- */
+  --primary: #4E5DE2;             /* Accessible Deep Periwinkle for buttons/text */
+  --primary-hover: #3F4DD0;
+  --primary-pressed: #323FB8;
+  --on-primary: #FFFFFF;
+  --primary-container: #DCE0FD;
+  --on-primary-container: #1C2470;
+
+  /* Secondary — Calm Marigold / Butter */
+  --secondary: #F5C74B;
+  --secondary-hover: #E7B83C;
+  --on-secondary: #17191A;
+  --secondary-container: #FDF0C6;
+  --on-secondary-container: #4E3900;
+
+  /* ---------------- Editorial Neo-Bento Block Tokens ---------------- */
+  --bento-periwinkle: #7784F8;
+  --bento-periwinkle-soft: #909BFF;
+  --bento-coral: #F66F58;
+  --bento-coral-deep: #E55A43;
+  --bento-marigold: #F6CA54;
+  --bento-mint: #C6EAE2;
+  --bento-obsidian: #151719;
+  --bento-ink: #151719;           /* Crisp high-contrast ink on all bento blocks */
+  --ink-pill-bg: #151719;         /* Signature black floating pill badges */
+  --ink-pill-fg: #FFFFFF;
+  --circle-btn-bg: #FFFFFF;
+  --circle-btn-fg: #151719;
+
+  /* ---------------- Semantic Status ---------------- */
+  --success: #18704B;
+  --on-success: #FFFFFF;
+  --success-container: #C4E8E1;
+  --on-success-container: #103A31;
+
+  /* Deep Brick-Red STRICTLY for typing mistakes & critical errors
+     (clearly distinct from celebratory Warm Coral #F56A53 bento cards!) */
+  --danger: #B83232;
+  --on-danger: #FFFFFF;
+  --danger-container: #F8DFDF;
+  --on-danger-container: #6E1717;
+
+  --warning: #8F5806;
+  --on-warning: #FFFFFF;
+  --warning-container: #FDEEC4;
+  --on-warning-container: #523302;
+
+  --info: #265B82;
+  --on-info: #FFFFFF;
+  --info-container: #D6EBF5;
+  --on-info-container: #14364E;
+
+  /* ---------------- Typing Canvas (S-03) — 100% Calm Matte ---------------- */
+  --char-correct: #17191A;
+  --char-error: #B83232;
+  --char-error-bg: rgba(184, 50, 50, 0.13);
+  --char-untyped: #5A625D;
+  --char-cursor-bg: #C4E8E1;
+  --char-cursor-bar: #17191A;
+
+  /* ---------------- Actor / Role Tokens (matching 02-brd.md) ---------------- */
+  --role-guest-bg: #D7E0DA;
+  --role-guest-fg: #2E3430;
+  --role-registered-bg: #C4E8E1;
+  --role-registered-fg: #103A31;
+  --role-pro-bg: #F5C74B;
+  --role-pro-fg: #17191A;
+  --role-editor-bg: #7280FA;
+  --role-editor-fg: #17191A;
+  --role-admin-bg: #17191A;
+  --role-admin-fg: #F2F4F2;
+
+  /* Overlay / Scrim / Focus Ring */
+  --scrim: rgba(23, 25, 26, 0.48);
+  --focus-ring: 0 0 0 3px rgba(78, 93, 226, 0.30);
+  --focus-ring-danger: 0 0 0 3px rgba(184, 50, 50, 0.24);
+
+  /* ---------------- Typography ---------------- */
+  --font-sans: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+
+  --text-display: 2.35rem;      /* 37.6px — Hero Metric */
+  --text-h1: 1.75rem;           /* 28px — Page Title */
+  --text-h2: 1.375rem;          /* 22px — Section Heading */
+  --text-h3: 1.125rem;          /* 18px — Card Title */
+  --text-typing: 1.375rem;      /* 22px — Typing Canvas Practice Text */
+  --text-typing-sm: 1.125rem;   /* 18px */
+  --text-typing-lg: 1.625rem;   /* 26px */
+  --text-body: 0.9375rem;       /* 15px */
+  --text-label: 0.875rem;       /* 14px */
+  --text-caption: 0.8125rem;    /* 13px */
+  --text-micro: 0.75rem;        /* 12px */
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.65;
+  --leading-relaxed: 1.85;
+  --leading-typing: 2.05;       /* Generous Persian dot + underline clearance */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --weight-black: 900;
+
+  /* ---------------- Spacing Scale (4px Base Grid) ---------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --touch-target: 48px;
+
+  /* ---------------- Border Radius (Neo-Bento Generous Curves) ---------------- */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* ---------------- Shadows (Crisp Flat Tactile) ---------------- */
+  --shadow-none: none;
+  --shadow-sm: 0 1px 2px rgba(23, 25, 26, 0.06);
+  --shadow-md: 0 6px 18px rgba(23, 25, 26, 0.08);
+  --shadow-lg: 0 18px 42px rgba(23, 25, 26, 0.14);
+
+  /* ---------------- Motion & Transitions ---------------- */
+  --ease-standard: cubic-bezier(0.2, 0.0, 0, 1.0);
+  --ease-emphasized: cubic-bezier(0.2, 0.8, 0.2, 1.0);
+  --duration-fast: 140ms;
+  --duration-normal: 220ms;
+  --duration-slow: 340ms;
+
+  /* ---------------- Z-Index Layers ---------------- */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-nav: 40;
+  --z-snackbar: 60;
+  --z-modal: 100;
+}
+
+/* ==========================================================================
+   Dark Theme (.theme-dark) — Matte Obsidian Charcoal (from Reference!)
+   ========================================================================== */
+.theme-dark {
+  --bg: #151719;
+  --surface: #1E2124;
+  --surface-container: #272B2F;
+  --surface-container-high: #32373C;
+
+  --border: #33383D;
+  --border-strong: #484F56;
+
+  --on-bg: #F2F4F2;
+  --on-surface: #F2F4F2;
+  --on-surface-muted: #A7B0AA;
+  --on-surface-subtle: #8F9992;
+
+  --primary: #8C98FF;
+  --primary-hover: #A1ABFF;
+  --primary-pressed: #7280FA;
+  --on-primary: #14162E;
+  --primary-container: #262B52;
+  --on-primary-container: #D7DCFF;
+
+  --secondary: #F5C74B;
+  --secondary-hover: #FAD369;
+  --on-secondary: #17191A;
+  --secondary-container: #3D3217;
+  --on-secondary-container: #FBE08C;
+
+  /* Bento blocks glow cleanly against matte obsidian */
+  --bento-periwinkle: #7E8BFF;
+  --bento-periwinkle-soft: #96A1FF;
+  --bento-coral: #FF7B66;
+  --bento-coral-deep: #F56A53;
+  --bento-marigold: #F5C74B;
+  --bento-mint: #C4E8E1;
+  --bento-obsidian: #0E1011;
+  --bento-ink: #17191A;
+  --ink-pill-bg: #17191A;
+  --ink-pill-fg: #FFFFFF;
+  --circle-btn-bg: #F7FAF8;
+  --circle-btn-fg: #17191A;
+
+  --success: #6AD4A4;
+  --on-success: #0C291C;
+  --success-container: #1A3A2E;
+  --on-success-container: #C4E8E1;
+
+  --danger: #FF8F8F;
+  --on-danger: #3B0E0E;
+  --danger-container: #3E1F20;
+  --on-danger-container: #FFC6C6;
+
+  --warning: #F5C74B;
+  --on-warning: #2A1D00;
+  --warning-container: #3A3015;
+  --on-warning-container: #FBE294;
+
+  --info: #8BC9E8;
+  --on-info: #0B2536;
+  --info-container: #1A3342;
+  --on-info-container: #CCE7F5;
+
+  /* Typing Canvas (S-03) — Calm Obsidian */
+  --char-correct: #F2F4F2;
+  --char-error: #FF8F8F;
+  --char-error-bg: rgba(255, 143, 143, 0.16);
+  --char-untyped: #8F9992;
+  --char-cursor-bg: #2A3D3A;
+  --char-cursor-bar: #C4E8E1;
+
+  /* Actor / Role Tokens (Dark Mode) */
+  --role-guest-bg: #2A2E31;
+  --role-guest-fg: #CFD5D1;
+  --role-registered-bg: #1B3B35;
+  --role-registered-fg: #C4E8E1;
+  --role-pro-bg: #F5C74B;
+  --role-pro-fg: #17191A;
+  --role-editor-bg: #7E8BFF;
+  --role-editor-fg: #17191A;
+  --role-admin-bg: #F2F4F2;
+  --role-admin-fg: #17191A;
+
+  --scrim: rgba(0, 0, 0, 0.64);
+  --focus-ring: 0 0 0 3px rgba(140, 152, 255, 0.36);
+  --focus-ring-danger: 0 0 0 3px rgba(255, 143, 143, 0.30);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.40);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.46);
+  --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.60);
+}
+
+/* ---------------- Base Utility Classes ---------------- */
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
